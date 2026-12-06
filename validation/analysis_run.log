@@ -1,0 +1,361 @@
+{
+  "n_cases": 66,
+  "family_counts": {
+    "A": 8,
+    "B": 7,
+    "C": 5,
+    "D": 5,
+    "gaussian_mixture": 6,
+    "rational_cubic": 6,
+    "skew_normal_1d": 18,
+    "skew_normal_2d": 5,
+    "tanh": 6
+  },
+  "seeds": [
+    1703,
+    1704,
+    1705
+  ],
+  "samples_per_seed": 20000,
+  "source_reproduction": {
+    "mean_error_max_difference": 0.0,
+    "correlation_error_max_difference": 0.0,
+    "reflection_p90_max_difference": 0.0,
+    "rotation_p90_max_difference": 8.881784197001252e-16,
+    "target_skewness_max_difference": 1.1102230246251565e-15
+  },
+  "adaptive_mean_changes": {
+    "max": 3.831933482003648e-10,
+    "nonzero_cases": 10
+  },
+  "rank_correlations": [
+    {
+      "family": "skew_normal_1d",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_reflection_p90",
+      "endpoint": "analysis_mean_l2",
+      "n": 17,
+      "spearman_rho": 0.9803921568627453,
+      "seed_rho_min": 0.9803921568627453,
+      "seed_rho_max": 0.9803921568627453
+    },
+    {
+      "family": "skew_normal_1d",
+      "scope": "all_positive_settings",
+      "diagnostic": "target_abs_skewness",
+      "endpoint": "analysis_mean_l2",
+      "n": 17,
+      "spearman_rho": 0.9803921568627453,
+      "seed_rho_min": null,
+      "seed_rho_max": null
+    },
+    {
+      "family": "tanh",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_reflection_p90",
+      "endpoint": "analysis_mean_l2",
+      "n": 5,
+      "spearman_rho": 0.9999999999999999,
+      "seed_rho_min": 0.9999999999999999,
+      "seed_rho_max": 0.9999999999999999
+    },
+    {
+      "family": "tanh",
+      "scope": "all_positive_settings",
+      "diagnostic": "target_abs_skewness",
+      "endpoint": "analysis_mean_l2",
+      "n": 5,
+      "spearman_rho": 0.9999999999999999,
+      "seed_rho_min": null,
+      "seed_rho_max": null
+    },
+    {
+      "family": "rational_cubic",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_reflection_p90",
+      "endpoint": "analysis_mean_l2",
+      "n": 5,
+      "spearman_rho": 0.9999999999999999,
+      "seed_rho_min": 0.9999999999999999,
+      "seed_rho_max": 0.9999999999999999
+    },
+    {
+      "family": "rational_cubic",
+      "scope": "all_positive_settings",
+      "diagnostic": "target_abs_skewness",
+      "endpoint": "analysis_mean_l2",
+      "n": 5,
+      "spearman_rho": 0.9999999999999999,
+      "seed_rho_min": null,
+      "seed_rho_max": null
+    },
+    {
+      "family": "skew_normal_2d",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_reflection_p90",
+      "endpoint": "analysis_mean_l2",
+      "n": 4,
+      "spearman_rho": 0.39999999999999997,
+      "seed_rho_min": 0.39999999999999997,
+      "seed_rho_max": 0.39999999999999997
+    },
+    {
+      "family": "A",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_rotation_p90",
+      "endpoint": "analysis_corr_error",
+      "n": 7,
+      "spearman_rho": 1.0,
+      "seed_rho_min": 1.0,
+      "seed_rho_max": 1.0
+    },
+    {
+      "family": "B",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_rotation_p90",
+      "endpoint": "analysis_corr_error",
+      "n": 6,
+      "spearman_rho": 0.942857142857143,
+      "seed_rho_min": 0.942857142857143,
+      "seed_rho_max": 0.942857142857143
+    },
+    {
+      "family": "D",
+      "scope": "all_positive_settings",
+      "diagnostic": "analysis_rotation_p90",
+      "endpoint": "analysis_corr_error",
+      "n": 4,
+      "spearman_rho": 1.0,
+      "seed_rho_min": 1.0,
+      "seed_rho_max": 1.0
+    }
+  ],
+  "seed_relative_range_by_family": {
+    "A": {
+      "reflection_seed_relative_range": null,
+      "rotation_seed_relative_range": 0.002804809618405783
+    },
+    "B": {
+      "reflection_seed_relative_range": null,
+      "rotation_seed_relative_range": 0.01664655439413277
+    },
+    "C": {
+      "reflection_seed_relative_range": null,
+      "rotation_seed_relative_range": null
+    },
+    "D": {
+      "reflection_seed_relative_range": null,
+      "rotation_seed_relative_range": 0.006480557917841108
+    },
+    "gaussian_mixture": {
+      "reflection_seed_relative_range": 0.013101061125163667,
+      "rotation_seed_relative_range": null
+    },
+    "rational_cubic": {
+      "reflection_seed_relative_range": 0.036741909386390006,
+      "rotation_seed_relative_range": null
+    },
+    "skew_normal_1d": {
+      "reflection_seed_relative_range": 0.0020686147308278413,
+      "rotation_seed_relative_range": null
+    },
+    "skew_normal_2d": {
+      "reflection_seed_relative_range": 0.0014558847332617154,
+      "rotation_seed_relative_range": null
+    },
+    "tanh": {
+      "reflection_seed_relative_range": 0.0002670117378616464,
+      "rotation_seed_relative_range": null
+    }
+  },
+  "mean_error_definition": "RMS across coordinates of (selected VI mean - target mean) / target marginal SD; raw L2 also retained",
+  "slope_original_range": 6.159105048692062,
+  "slope_nearer_zero": 6.942026631033274,
+  "slope_high_precision_smallest": 6.996253206392152,
+  "seventh_order_coefficient": -0.004170261865420961,
+  "bounds": {
+    "finite": 19,
+    "exact_zero": 8,
+    "positive_finite": 11,
+    "positive_nontrivial": 6,
+    "positive_capped": 5,
+    "positive_ratio_min": 421.1188162655846,
+    "positive_ratio_max": 540059450.3303133
+  },
+  "examples": {
+    "B2": {
+      "rotation": 3.974446183512388,
+      "error": 0.03342938176514495
+    },
+    "B4": {
+      "rotation": 7.948892367024776,
+      "error": 0.03182241898523973
+    },
+    "B_error_change_pct": -4.807037088495358,
+    "nd1": {
+      "reflection": 0.4790025201314897,
+      "mean_l2": 0.005552635224171197
+    },
+    "nd2": {
+      "reflection": 0.7734841724326902,
+      "mean_l2": 0.00032730518002578894
+    },
+    "nd_mean_change_pct": -94.10540821048363,
+    "skew3": {
+      "reflection": 0.5057012059558255,
+      "mean_l2": 0.006227164836679178
+    },
+    "skew5": {
+      "reflection": 0.7262925369453692,
+      "mean_l2": 0.0025065664850479896
+    },
+    "a10": {
+      "analysis_mean_l2": 0.014620858499325262,
+      "analysis_mean_rms_sd": 0.024046833860374858,
+      "true_sd_0": 0.6080159485535425,
+      "analysis_sd_0": 0.4316941388911262
+    }
+  },
+  "perturbations": [
+    {
+      "family": "tanh",
+      "parameter": 0.001,
+      "analysis_mean_l2": 2.573563688177972e-05,
+      "analysis_signed_mean_0": 2.573563688177972e-05,
+      "first_order_coefficient": 0.02573566922201856,
+      "ratio_observed": 0.025735636881779718,
+      "defect_leading_term": 7.216275416259506e-05,
+      "curvature_leading_term": 0.0017978845608028653
+    },
+    {
+      "family": "tanh",
+      "parameter": 0.01,
+      "analysis_mean_l2": 0.00025732435287475607,
+      "analysis_signed_mean_0": 0.00025732435287475607,
+      "first_order_coefficient": 0.02573566922201856,
+      "ratio_observed": 0.025732435287475607,
+      "defect_leading_term": 0.0007216275416259505,
+      "curvature_leading_term": 0.017978845608028652
+    },
+    {
+      "family": "tanh",
+      "parameter": 0.2,
+      "analysis_mean_l2": 0.004891519695805896,
+      "analysis_signed_mean_0": 0.004891519695805896,
+      "first_order_coefficient": 0.02573566922201856,
+      "ratio_observed": 0.02445759847902948,
+      "defect_leading_term": 0.014432550832519013,
+      "curvature_leading_term": 0.3595769121605731
+    },
+    {
+      "family": "rational_cubic",
+      "parameter": 0.001,
+      "analysis_mean_l2": 9.705507905179817e-06,
+      "analysis_signed_mean_0": 9.705507905179817e-06,
+      "first_order_coefficient": 0.009705504581352501,
+      "ratio_observed": 0.009705507905179817,
+      "defect_leading_term": null,
+      "curvature_leading_term": null
+    },
+    {
+      "family": "rational_cubic",
+      "parameter": 0.01,
+      "analysis_mean_l2": 9.705836975689363e-05,
+      "analysis_signed_mean_0": 9.705836975689363e-05,
+      "first_order_coefficient": 0.009705504581352501,
+      "ratio_observed": 0.009705836975689363,
+      "defect_leading_term": null,
+      "curvature_leading_term": null
+    },
+    {
+      "family": "rational_cubic",
+      "parameter": 0.2,
+      "analysis_mean_l2": 0.0019679765887770234,
+      "analysis_signed_mean_0": 0.0019679765887770234,
+      "first_order_coefficient": 0.009705504581352501,
+      "ratio_observed": 0.009839882943885117,
+      "defect_leading_term": null,
+      "curvature_leading_term": null
+    }
+  ],
+  "mixture": [
+    {
+      "parameter": 0.5,
+      "init_mu": -3.0,
+      "analysis_mu_0": -2.984305987906448,
+      "true_mean_0": 0.0,
+      "objective": 2.107707529059323,
+      "analysis_mean_l2": 2.984305987906448,
+      "analysis_mean_rms_sd": 0.9437204156663286,
+      "analysis_reflection_p90": 0.05064739426448248,
+      "target_abs_skewness": 0.0
+    },
+    {
+      "parameter": 0.5,
+      "init_mu": 0.0,
+      "analysis_mu_0": 1.4342585477372047e-18,
+      "true_mean_0": 0.0,
+      "objective": 2.2595327459946657,
+      "analysis_mean_l2": 1.4342585477372047e-18,
+      "analysis_mean_rms_sd": 4.535523764414906e-19,
+      "analysis_reflection_p90": 0.0,
+      "target_abs_skewness": 0.0
+    },
+    {
+      "parameter": 0.5,
+      "init_mu": 3.0,
+      "analysis_mu_0": 2.984305992650218,
+      "true_mean_0": 0.0,
+      "objective": 2.1077075290593226,
+      "analysis_mean_l2": 2.984305992650218,
+      "analysis_mean_rms_sd": 0.9437204171664404,
+      "analysis_reflection_p90": 0.0506473789846061,
+      "target_abs_skewness": 0.0
+    },
+    {
+      "parameter": 0.7,
+      "init_mu": -3.0,
+      "analysis_mu_0": -2.990539802931397,
+      "true_mean_0": -1.1999999999999995,
+      "objective": 1.7729724816950445,
+      "analysis_mean_l2": 1.7905398029313975,
+      "analysis_mean_rms_sd": 0.6119939055307086,
+      "analysis_reflection_p90": 0.03057316366084187,
+      "target_abs_skewness": 0.7244733095756707
+    },
+    {
+      "parameter": 0.7,
+      "init_mu": 0.0,
+      "analysis_mu_0": -2.990539802138662,
+      "true_mean_0": -1.1999999999999995,
+      "objective": 1.7729724816950447,
+      "analysis_mean_l2": 1.7905398021386627,
+      "analysis_mean_rms_sd": 0.6119939052597575,
+      "analysis_reflection_p90": 0.03057316621495408,
+      "target_abs_skewness": 0.7244733095756707
+    },
+    {
+      "parameter": 0.7,
+      "init_mu": 3.0,
+      "analysis_mu_0": 2.9733725295049553,
+      "true_mean_0": -1.1999999999999995,
+      "objective": 2.6156208647950594,
+      "analysis_mean_l2": 4.173372529504955,
+      "analysis_mean_rms_sd": 1.4264293647004542,
+      "analysis_reflection_p90": 0.08540430194286852,
+      "target_abs_skewness": 0.7244733095756707
+    }
+  ],
+  "correlation_max_reflection": 4.440892098500626e-16,
+  "C_max_numerical_corr_residual": 1.7661294927976692e-09,
+  "max_p90_change_from_refined_fit": 5.826350068637715e-10,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.0.1"
+  }
+}
+Matplotlib is building the font cache; this may take a moment.
+findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+Wrote seven PNG figures and seven matching SVG files.

@@ -1,0 +1,1887 @@
+[
+  {
+    "case_id": "Mean-skew_normal_1d-0-000",
+    "mu_true": [
+      0.0
+    ],
+    "mu_vi": [
+      0.0
+    ],
+    "cov_true": [
+      [
+        1.0
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.0
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.05-001",
+    "mu_true": [
+      0.03984445356281918
+    ],
+    "mu_vi": [
+      0.039844453559579204
+    ],
+    "cov_true": [
+      [
+        0.9984124195202804
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9984124191504732
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.075-002",
+    "mu_true": [
+      0.05967374500524537
+    ],
+    "mu_vi": [
+      0.05967374495026868
+    ],
+    "cov_true": [
+      [
+        0.996439044157049
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9964390399662624
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.1-003",
+    "mu_true": [
+      0.07939248114932146
+    ],
+    "mu_vi": [
+      0.07939248074143254
+    ],
+    "cov_true": [
+      [
+        0.9936968339369546
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.993696810558831
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.15-004",
+    "mu_true": [
+      0.11835855713554636
+    ],
+    "mu_vi": [
+      0.11835855035650543
+    ],
+    "cov_true": [
+      [
+        0.9859912519527916
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9859909910678833
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.2-005",
+    "mu_true": [
+      0.15647803635108534
+    ],
+    "mu_vi": [
+      0.1564779874908113
+    ],
+    "cov_true": [
+      [
+        0.9755146241397085
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.975513199789239
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.25-006",
+    "mu_true": [
+      0.19351543066116297
+    ],
+    "mu_vi": [
+      0.1935152089334821
+    ],
+    "cov_true": [
+      [
+        0.9625517780960247
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9625465412045194
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.3-007",
+    "mu_true": [
+      0.2292704414727355
+    ],
+    "mu_vi": [
+      0.22926969340562306
+    ],
+    "cov_true": [
+      [
+        0.947435064666897
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9474201141931498
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.4-008",
+    "mu_true": [
+      0.29632688668907314
+    ],
+    "mu_vi": [
+      0.2963220691822708
+    ],
+    "cov_true": [
+      [
+        0.9121903762251612
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9121153778609673
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.5-009",
+    "mu_true": [
+      0.35682482323055426
+    ],
+    "mu_vi": [
+      0.3568058120942729
+    ],
+    "cov_true": [
+      [
+        0.8726760455264837
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.8724280312932379
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.6-010",
+    "mu_true": [
+      0.41050821985423047
+    ],
+    "mu_vi": [
+      0.4104536655288367
+    ],
+    "cov_true": [
+      [
+        0.8314830014321107
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.8308574878578384
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-0.8-011",
+    "mu_true": [
+      0.49843453365368695
+    ],
+    "mu_vi": [
+      0.49819108952687763
+    ],
+    "cov_true": [
+      [
+        0.7515630156614317
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.7492010003305477
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-1-012",
+    "mu_true": [
+      0.5641895835477563
+    ],
+    "mu_vi": [
+      0.5635381088233217
+    ],
+    "cov_true": [
+      [
+        0.6816901138162094
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6759209362418764
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-2-013",
+    "mu_true": [
+      0.7136496464611085
+    ],
+    "mu_vi": [
+      0.709188488055104
+    ],
+    "cov_true": [
+      [
+        0.4907041821059349
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.45091464469586595
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-3-014",
+    "mu_true": [
+      0.7569397566060481
+    ],
+    "mu_vi": [
+      0.7507125917693689
+    ],
+    "cov_true": [
+      [
+        0.42704220486917677
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.3512734122693657
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-5-015",
+    "mu_true": [
+      0.7823901817554269
+    ],
+    "mu_vi": [
+      0.7798836152703789
+    ],
+    "cov_true": [
+      [
+        0.38786560349271015
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.26253766916480215
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-7-016",
+    "mu_true": [
+      0.7898654169668587
+    ],
+    "mu_vi": [
+      0.794235821543988
+    ],
+    "cov_true": [
+      [
+        0.37611262307977034
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.22068193064481884
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-skew_normal_1d-10-017",
+    "mu_true": [
+      0.7939248114932145
+    ],
+    "mu_vi": [
+      0.8085456699925397
+    ],
+    "cov_true": [
+      [
+        0.369683393695464
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.18635982955295094
+      ]
+    ],
+    "optimizer_message": "Generic optimizer then adaptive stationarity refinement"
+  },
+  {
+    "case_id": "Mean-tanh-0-018",
+    "mu_true": [
+      0.0
+    ],
+    "mu_vi": [
+      0.0
+    ],
+    "cov_true": [
+      [
+        0.6449293744769163
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6180339887498948
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-tanh-0.001-019",
+    "mu_true": [
+      -0.00045279619521790715
+    ],
+    "mu_vi": [
+      -0.00042706017514277923
+    ],
+    "cov_true": [
+      [
+        0.6449292704146777
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6180338728282233
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-tanh-0.01-020",
+    "mu_true": [
+      -0.004527932978147484
+    ],
+    "mu_vi": [
+      -0.0042706086164987726
+    ],
+    "cov_true": [
+      [
+        0.6449189684248374
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6180224268370768
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-tanh-0.05-021",
+    "mu_true": [
+      -0.02263615375789954
+    ],
+    "mu_vi": [
+      -0.021353409801842815
+    ],
+    "cov_true": [
+      [
+        0.6446693272654166
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6177450001338612
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-tanh-0.1-022",
+    "mu_true": [
+      -0.04525038447850043
+    ],
+    "mu_vi": [
+      -0.04270906078295584
+    ],
+    "cov_true": [
+      [
+        0.6438904848736031
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6168787770530659
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-tanh-0.2-023",
+    "mu_true": [
+      -0.09032603477398408
+    ],
+    "mu_vi": [
+      -0.08543451508906924
+    ],
+    "cov_true": [
+      [
+        0.640794490124958
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6134251866189807
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-rational_cubic-0-024",
+    "mu_true": [
+      0.0
+    ],
+    "mu_vi": [
+      0.0
+    ],
+    "cov_true": [
+      [
+        0.6449293744769163
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6180339887498948
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-rational_cubic-0.001-025",
+    "mu_true": [
+      -0.0003558277518954467
+    ],
+    "mu_vi": [
+      -0.00034612224668050705
+    ],
+    "cov_true": [
+      [
+        0.6449294229952592
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6180340176735386
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-rational_cubic-0.01-026",
+    "mu_true": [
+      -0.0035582966711999483
+    ],
+    "mu_vi": [
+      -0.0034612383014519543
+    ],
+    "cov_true": [
+      [
+        0.6449342262506904
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.618037081584683
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-rational_cubic-0.05-027",
+    "mu_true": [
+      -0.017793804628492376
+    ],
+    "mu_vi": [
+      -0.01730811366240024
+    ],
+    "cov_true": [
+      [
+        0.6450506321490257
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6181112664457699
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-rational_cubic-0.1-028",
+    "mu_true": [
+      -0.03560211196058753
+    ],
+    "mu_vi": [
+      -0.034628228646587975
+    ],
+    "cov_true": [
+      [
+        0.6454139464851083
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6183425599602914
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-rational_cubic-0.2-029",
+    "mu_true": [
+      -0.07132008588894899
+    ],
+    "mu_vi": [
+      -0.06935210930017889
+    ],
+    "cov_true": [
+      [
+        0.646860306915007
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6192596470842666
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-skew_normal_2d-0-030",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -9.970002943560327e-17,
+      4.124762878251702e-17
+    ],
+    "cov_true": [
+      [
+        1.0,
+        0.5
+      ],
+      [
+        0.5,
+        2.0
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.9999999999565508,
+        0.500000000003441
+      ],
+      [
+        0.500000000003441,
+        2.0000000000133196
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-skew_normal_2d-0.25-031",
+    "mu_true": [
+      0.4071687599191,
+      -0.08143375198382
+    ],
+    "mu_vi": [
+      0.4070522141678745,
+      -0.08141044564290847
+    ],
+    "cov_true": [
+      [
+        0.8342136009459423,
+        0.5331572798108115
+      ],
+      [
+        0.5331572798108115,
+        1.9933685440378377
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.8331465626357674,
+        0.5333706644717418
+      ],
+      [
+        0.5333706644717418,
+        1.9933258157785056
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-skew_normal_2d-0.5-032",
+    "mu_true": [
+      0.5758235824522259,
+      -0.11516471649044518
+    ],
+    "mu_vi": [
+      0.5739515108071683,
+      -0.11479030104717156
+    ],
+    "cov_true": [
+      [
+        0.6684272018918846,
+        0.566314559621623
+      ],
+      [
+        0.566314559621623,
+        1.9867370880756754
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.6546221348505453,
+        0.5690755757015059
+      ],
+      [
+        0.5690755757015059,
+        1.9861848776427973
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-skew_normal_2d-1-033",
+    "mu_true": [
+      0.6649038006690545,
+      -0.13298076013381088
+    ],
+    "mu_vi": [
+      0.6594589974322952,
+      -0.13189178095784754
+    ],
+    "cov_true": [
+      [
+        0.5579029358558463,
+        0.5884194128288307
+      ],
+      [
+        0.5884194128288307,
+        1.9823161174342339
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.5031081290144562,
+        0.5993783707369673
+      ],
+      [
+        0.5993783707369673,
+        1.9801243040526506
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-skew_normal_2d-2-034",
+    "mu_true": [
+      0.6944693703390213,
+      -0.1388938740678043
+    ],
+    "mu_vi": [
+      0.6941484294438235,
+      -0.1388296430576821
+    ],
+    "cov_true": [
+      [
+        0.5177122936609232,
+        0.5964575412678154
+      ],
+      [
+        0.5964575412678154,
+        1.9807084917464368
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.4108772470449399,
+        0.6178246059246293
+      ],
+      [
+        0.6178246059246293,
+        1.9764352636133549
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-gaussian_mixture-0.5-035",
+    "mu_true": [
+      0.0
+    ],
+    "mu_vi": [
+      -2.984305987906448
+    ],
+    "cov_true": [
+      [
+        10.0
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.0472832089281454
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-gaussian_mixture-0.5-036",
+    "mu_true": [
+      0.0
+    ],
+    "mu_vi": [
+      1.4342585477372047e-18
+    ],
+    "cov_true": [
+      [
+        10.0
+      ]
+    ],
+    "cov_vi": [
+      [
+        7.528673725928749
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-gaussian_mixture-0.5-037",
+    "mu_true": [
+      0.0
+    ],
+    "mu_vi": [
+      2.984305992650218
+    ],
+    "cov_true": [
+      [
+        10.0
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.0472832135621593
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Mean-gaussian_mixture-0.7-038",
+    "mu_true": [
+      -1.1999999999999995
+    ],
+    "mu_vi": [
+      -2.990539802931397
+    ],
+    "cov_true": [
+      [
+        8.559999999999999
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.0295523805221898
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-gaussian_mixture-0.7-039",
+    "mu_true": [
+      -1.1999999999999995
+    ],
+    "mu_vi": [
+      -2.990539802138662
+    ],
+    "cov_true": [
+      [
+        8.559999999999999
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.029552379336167
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  },
+  {
+    "case_id": "Mean-gaussian_mixture-0.7-040",
+    "mu_true": [
+      -1.1999999999999995
+    ],
+    "mu_vi": [
+      2.9733725295049553
+    ],
+    "cov_true": [
+      [
+        8.559999999999999
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.0773081608468695
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "case_id": "Correlation-A-0-041",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -9.719637358441714e-17,
+      5.495342813636525e-18
+    ],
+    "cov_true": [
+      [
+        1.5,
+        0.5000000000000001
+      ],
+      [
+        0.5000000000000001,
+        1.5
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.5000000003082152,
+        0.5000000004405719
+      ],
+      [
+        0.5000000004405719,
+        1.4999999995102082
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.5,
+        0.5000000000000001
+      ],
+      [
+        0.5000000000000001,
+        1.5
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.0001-042",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -6.843704077754817e-17,
+      4.988876937950682e-18
+    ],
+    "cov_true": [
+      [
+        1.4999696746297106,
+        0.5000303253702894
+      ],
+      [
+        0.5000303253702894,
+        1.4999696746297106
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4999696746938882,
+        0.5000303260532782
+      ],
+      [
+        0.5000303260532782,
+        1.4999696738982815
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.4999696743867539,
+        0.500030325613246
+      ],
+      [
+        0.500030325613246,
+        1.4999696743867539
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.001-043",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      6.720363705741526e-18,
+      -4.092604759296408e-18
+    ],
+    "cov_true": [
+      [
+        1.499696850917785,
+        0.500303149082215
+      ],
+      [
+        0.500303149082215,
+        1.499696850917785
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4996968269515858,
+        0.5003031737808519
+      ],
+      [
+        0.5003031737808519,
+        1.4996968261776793
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.499696826653927,
+        0.500303173346073
+      ],
+      [
+        0.500303173346073,
+        1.499696826653927
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.01-044",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -3.722177177901854e-17,
+      -1.1359427902394456e-19
+    ],
+    "cov_true": [
+      [
+        1.4969789494658396,
+        0.5030210505341605
+      ],
+      [
+        0.5030210505341605,
+        1.4969789494658396
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4969765597114646,
+        0.5030234296730488
+      ],
+      [
+        0.5030234296730488,
+        1.4969765605994099
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "gaussian_benchmark_cov": [
+      [
+        1.4969765574079004,
+        0.5030234425920996
+      ],
+      [
+        0.5030234425920996,
+        1.4969765574079004
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.05-045",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -2.2020916196527584e-17,
+      -3.0964882818399463e-17
+    ],
+    "cov_true": [
+      [
+        1.4851243554671567,
+        0.5148756445328433
+      ],
+      [
+        0.5148756445328433,
+        1.4851243554671567
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4850682609483732,
+        0.5149317393978609
+      ],
+      [
+        0.5149317393978609,
+        1.4850682607140808
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.485068260865514,
+        0.514931739134486
+      ],
+      [
+        0.514931739134486,
+        1.485068260865514
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.1-046",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      1.6485218282017403e-17,
+      2.812781943166698e-17
+    ],
+    "cov_true": [
+      [
+        1.4708117040645912,
+        0.5291882959354088
+      ],
+      [
+        0.5291882959354088,
+        1.4708117040645912
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4706048745784543,
+        0.5293951259554056
+      ],
+      [
+        0.5293951259554056,
+        1.4706048741624027
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.4706048743429203,
+        0.5293951256570798
+      ],
+      [
+        0.5293951256570798,
+        1.4706048743429203
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.5-047",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      1.0775173071639202e-17,
+      5.852176105674119e-18
+    ],
+    "cov_true": [
+      [
+        1.3744001737551494,
+        0.6255998262448507
+      ],
+      [
+        0.6255998262448507,
+        1.3744001737551494
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.3718192450632365,
+        0.6281807539188081
+      ],
+      [
+        0.6281807539188081,
+        1.3718192458233
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.3718192456454095,
+        0.6281807543545904
+      ],
+      [
+        0.6281807543545904,
+        1.3718192456454095
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-A-0.9-048",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -2.873357804449075e-17,
+      -2.285488092118991e-17
+    ],
+    "cov_true": [
+      [
+        1.3040111948361368,
+        0.6959888051638631
+      ],
+      [
+        0.6959888051638631,
+        1.3040111948361368
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.2999857369215453,
+        0.700014262584589
+      ],
+      [
+        0.700014262584589,
+        1.2999857363154714
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.2999857372005235,
+        0.7000142627994765
+      ],
+      [
+        0.7000142627994765,
+        1.2999857372005235
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-0-049",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -9.719637358441714e-17,
+      5.495342813636525e-18
+    ],
+    "cov_true": [
+      [
+        1.5,
+        0.5000000000000001
+      ],
+      [
+        0.5000000000000001,
+        1.5
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.5000000003082152,
+        0.5000000004405719
+      ],
+      [
+        0.5000000004405719,
+        1.4999999995102082
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.5,
+        0.5000000000000001
+      ],
+      [
+        0.5000000000000001,
+        1.5
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-0.05-050",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -1.8668931210888438e-17,
+      1.0705242635010414e-17
+    ],
+    "cov_true": [
+      [
+        1.444352711853658,
+        0.5556472881463418
+      ],
+      [
+        0.5556472881463418,
+        1.444352711853658
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4415184401396848,
+        0.5584815598972369
+      ],
+      [
+        0.5584815598972369,
+        1.4415184400904473
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.4415184401122527,
+        0.5584815598877472
+      ],
+      [
+        0.5584815598877472,
+        1.4415184401122527
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-0.1-051",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -5.593060493054637e-17,
+      -4.2114656225721766e-17
+    ],
+    "cov_true": [
+      [
+        1.4087807019337468,
+        0.5912192980662532
+      ],
+      [
+        0.5912192980662532,
+        1.4087807019337468
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.4026997475048681,
+        0.5973002521802062
+      ],
+      [
+        0.5973002521802062,
+        1.402699747670704
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.402699747849277,
+        0.5973002521507229
+      ],
+      [
+        0.5973002521507229,
+        1.402699747849277
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-0.5-052",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -1.8287657478584448e-17,
+      -9.781314541244678e-18
+    ],
+    "cov_true": [
+      [
+        1.28960238631924,
+        0.7103976136807599
+      ],
+      [
+        0.7103976136807599,
+        1.28960238631924
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.2742918853190994,
+        0.7257081149574808
+      ],
+      [
+        0.7257081149574808,
+        1.2742918853419911
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.2742918851774316,
+        0.7257081148225683
+      ],
+      [
+        0.7257081148225683,
+        1.2742918851774316
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-1-053",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -5.550933418051009e-17,
+      -7.843071675239369e-18
+    ],
+    "cov_true": [
+      [
+        1.233959958486832,
+        0.766040041513168
+      ],
+      [
+        0.766040041513168,
+        1.233959958486832
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.2171292725560716,
+        0.7828707268054325
+      ],
+      [
+        0.7828707268054325,
+        1.2171292726902871
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.2171292729553325,
+        0.7828707270446675
+      ],
+      [
+        0.7828707270446675,
+        1.2171292729553325
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-2-054",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      3.225082413457166e-17,
+      2.9393183142302427e-17
+    ],
+    "cov_true": [
+      [
+        1.1829786606154218,
+        0.8170213393845781
+      ],
+      [
+        0.8170213393845781,
+        1.1829786606154218
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.1666666636969085,
+        0.8333333314926624
+      ],
+      [
+        0.8333333314926624,
+        1.1666666657016893
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "gaussian_benchmark_cov": [
+      [
+        1.1666666666666667,
+        0.8333333333333334
+      ],
+      [
+        0.8333333333333334,
+        1.1666666666666667
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-B-4-055",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -2.842537082937019e-17,
+      -1.7311500833251143e-17
+    ],
+    "cov_true": [
+      [
+        1.1394219942088701,
+        0.8605780057911299
+      ],
+      [
+        0.8605780057911299,
+        1.1394219942088701
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.125000004037895,
+        0.8750000052552086
+      ],
+      [
+        0.8750000052552086,
+        1.1250000055392626
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "gaussian_benchmark_cov": [
+      [
+        1.125,
+        0.875
+      ],
+      [
+        0.875,
+        1.125
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-C-0-056",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -9.719637358441714e-17,
+      5.495342813636525e-18
+    ],
+    "cov_true": [
+      [
+        1.5,
+        0.5000000000000001
+      ],
+      [
+        0.5000000000000001,
+        1.5
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.5000000003082152,
+        0.5000000004405719
+      ],
+      [
+        0.5000000004405719,
+        1.4999999995102082
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.5,
+        0.5000000000000001
+      ],
+      [
+        0.5000000000000001,
+        1.5
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-C-0.1-057",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      2.2037481383867638e-17,
+      2.344244940284925e-17
+    ],
+    "cov_true": [
+      [
+        1.1665868380062838,
+        0.3888622793354281
+      ],
+      [
+        0.3888622793354281,
+        1.1665868380062838
+      ]
+    ],
+    "cov_vi": [
+      [
+        1.1483466550710164,
+        0.38278221882204905
+      ],
+      [
+        0.38278221882204905,
+        1.1483466557862891
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        1.1483466556119561,
+        0.3827822185373188
+      ],
+      [
+        0.3827822185373188,
+        1.1483466556119561
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-C-0.5-058",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      4.0529365029405646e-17,
+      5.367554238954568e-18
+    ],
+    "cov_true": [
+      [
+        0.787702914241472,
+        0.2625676380804907
+      ],
+      [
+        0.2625676380804907,
+        0.787702914241472
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.7499999998498481,
+        0.2500000000074237
+      ],
+      [
+        0.2500000000074237,
+        0.7499999999272817
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        0.75,
+        0.25000000000000006
+      ],
+      [
+        0.25000000000000006,
+        0.75
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-C-1-059",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      4.694316271277016e-17,
+      2.233949173740761e-17
+    ],
+    "cov_true": [
+      [
+        0.6245292309740236,
+        0.2081764103246746
+      ],
+      [
+        0.2081764103246746,
+        0.6245292309740236
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.5855823048484549,
+        0.19519410158565925
+      ],
+      [
+        0.19519410158565925,
+        0.5855823048248108
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": [
+      [
+        0.5855823048033113,
+        0.19519410160110384
+      ],
+      [
+        0.19519410160110384,
+        0.5855823048033113
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-C-2-060",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      1.9989330601493082e-17,
+      1.1855707592616608e-17
+    ],
+    "cov_true": [
+      [
+        0.4808083277760482,
+        0.16026944259201611
+      ],
+      [
+        0.16026944259201611,
+        0.4808083277760482
+      ]
+    ],
+    "cov_vi": [
+      [
+        0.44480274800319597,
+        0.14826758337680837
+      ],
+      [
+        0.14826758337680837,
+        0.44480274892472343
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "gaussian_benchmark_cov": [
+      [
+        0.4448027481129402,
+        0.14826758270431342
+      ],
+      [
+        0.14826758270431342,
+        0.4448027481129402
+      ]
+    ]
+  },
+  {
+    "case_id": "Correlation-D-0-061",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      2.2175962249486635e-17,
+      2.776634267282581e-17
+    ],
+    "cov_true": [
+      [
+        5.250000000000396,
+        1.7500000000001343
+      ],
+      [
+        1.7500000000001343,
+        5.250000000000396
+      ]
+    ],
+    "cov_vi": [
+      [
+        4.644739283860319,
+        1.548246428692811
+      ],
+      [
+        1.548246428692811,
+        4.644739285335496
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": null
+  },
+  {
+    "case_id": "Correlation-D-0.01-062",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -1.5084596605752643e-16,
+      -1.3432417007593888e-17
+    ],
+    "cov_true": [
+      [
+        5.250043705395941,
+        1.7500003865607723
+      ],
+      [
+        1.7500003865607723,
+        5.250043705395941
+      ]
+    ],
+    "cov_vi": [
+      [
+        4.644787556225679,
+        1.5482446385663187
+      ],
+      [
+        1.5482446385663187,
+        4.644787557704228
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": null
+  },
+  {
+    "case_id": "Correlation-D-0.05-063",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      1.2667285749305174e-16,
+      -8.634421620507277e-18
+    ],
+    "cov_true": [
+      [
+        5.251092428005261,
+        1.7500095839486873
+      ],
+      [
+        1.7500095839486873,
+        5.251092428005261
+      ]
+    ],
+    "cov_vi": [
+      [
+        4.645945898570635,
+        1.5482016327206662
+      ],
+      [
+        1.5482016327206662,
+        4.64594590010231
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": null
+  },
+  {
+    "case_id": "Correlation-D-0.1-064",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      4.410224870001743e-17,
+      5.3458688843260467e-17
+    ],
+    "cov_true": [
+      [
+        5.2543671327617,
+        1.7500373375159348
+      ],
+      [
+        1.7500373375159348,
+        5.2543671327617
+      ]
+    ],
+    "cov_vi": [
+      [
+        4.649563316345052,
+        1.5480667106104187
+      ],
+      [
+        1.5480667106104187,
+        4.649563317672283
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": null
+  },
+  {
+    "case_id": "Correlation-D-0.5-065",
+    "mu_true": [
+      0.0,
+      0.0
+    ],
+    "mu_vi": [
+      -1.378705824352261e-16,
+      -1.2448795185719479e-17
+    ],
+    "cov_true": [
+      [
+        5.35723920372872,
+        1.7501819720737388
+      ],
+      [
+        1.7501819720737388,
+        5.35723920372872
+      ]
+    ],
+    "cov_vi": [
+      [
+        4.763474430643392,
+        1.5433445443550697
+      ],
+      [
+        1.5433445443550697,
+        4.763474435912062
+      ]
+    ],
+    "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "gaussian_benchmark_cov": null
+  }
+]

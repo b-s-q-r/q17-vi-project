@@ -1,0 +1,126 @@
+{
+  "sources\\samarth\\AI_RESEARCH_LOG.md": {
+    "sha256": "bf298357f5ead5c4bee03cab67282d471c9a46f9a9b980a878b0802f7e5dd843",
+    "bytes": 2441
+  },
+  "sources\\samarth\\COMPUTATIONAL_REPORT.md": {
+    "sha256": "7a05cc4d7634acc40c8390590e21f37e7967eae3e9ec373043388e38833d27a9",
+    "bytes": 7641
+  },
+  "sources\\samarth\\DATA_DICTIONARY.md": {
+    "sha256": "e9e7d2eb4bc4175c0f8fe167ea88f0b3713a23ee444c70f32cc5ebfa0fa690c6",
+    "bytes": 5175
+  },
+  "sources\\samarth\\GROUP_HANDOFF.md": {
+    "sha256": "011f2943d7670fe807a7d215ad06c98b5fae8700988034c624b51e637ff37b0e",
+    "bytes": 2143
+  },
+  "sources\\samarth\\high_precision.log": {
+    "sha256": "75b3ed4d470bd84b9a83c358719d4ac1b2dfb39e41f2bc84f8ac0d39ea83935c",
+    "bytes": 2048
+  },
+  "sources\\samarth\\high_precision.py": {
+    "sha256": "251a98eeddab110c820dc85e1a54d8773166f89fff59e130539f49066454c227",
+    "bytes": 888
+  },
+  "sources\\samarth\\pytest.ini": {
+    "sha256": "c809c969ec7e11b9ff37784e9c6fcc0b7c5148d168e18b05aed797e03fbd6ead",
+    "bytes": 27
+  },
+  "sources\\samarth\\q17\\__init__.py": {
+    "sha256": "265499478cf0ef113945d7ad78799be0f6e7fba193b61fce4c1d769875888e1b",
+    "bytes": 67
+  },
+  "sources\\samarth\\q17\\core.py": {
+    "sha256": "2f08797336ddcecff37e1feb8e114d230d850cb4fc940d93b336e5ace036b3d9",
+    "bytes": 2028
+  },
+  "sources\\samarth\\q17\\diagnostics.py": {
+    "sha256": "8cae6dedbf4fdb494e3aaddd3bb3434890fb199a1ad62f270bf9dbe92743b916",
+    "bytes": 2266
+  },
+  "sources\\samarth\\q17\\group.py": {
+    "sha256": "92208c65f601a81edef62cd50d75235aab73c47b7de7541bf3b108bf1b7bad9c",
+    "bytes": 5151
+  },
+  "sources\\samarth\\q17\\targets.py": {
+    "sha256": "789f15211f2a68bf97581e85a35e5bb2fd858ef1d349fe18e0c7909f72c93c81",
+    "bytes": 3231
+  },
+  "sources\\samarth\\README.md": {
+    "sha256": "d5c9756a47312da6af2907df88e205162424646e322a8b192b81a12168363061",
+    "bytes": 3800
+  },
+  "sources\\samarth\\requirements.txt": {
+    "sha256": "b27a27936222bfc0dd30aceea02d67dadcd69e11c7b8f29fb258a672368d6316",
+    "bytes": 77
+  },
+  "sources\\samarth\\results\\correlation_correlation.csv": {
+    "sha256": "1f4f87dc12a8a8c9f2fbf24edb7fba7b1b0112c5742b861fb6623ba652c16a27",
+    "bytes": 20486
+  },
+  "sources\\samarth\\results\\diagnostic_analysis.csv": {
+    "sha256": "4a2e5670910ad20f4d8a091c89032b84fd46a8fd34f85fe485b445e233ed8195",
+    "bytes": 46485
+  },
+  "sources\\samarth\\results\\experiments.csv": {
+    "sha256": "4a2e5670910ad20f4d8a091c89032b84fd46a8fd34f85fe485b445e233ed8195",
+    "bytes": 46485
+  },
+  "sources\\samarth\\results\\high_precision.json": {
+    "sha256": "59cf3683854f7a5cc7e3080ca34f9962a686a1b43dd8be60f0c7a03b31573ce1",
+    "bytes": 2236
+  },
+  "sources\\samarth\\results\\matrices.json": {
+    "sha256": "7af704cf3bf9ff012f84104d3cb6425da2b83626750a783c2723781653e7f999",
+    "bytes": 34095
+  },
+  "sources\\samarth\\results\\mean_mixture.csv": {
+    "sha256": "42ba8778490240e4ddc872a938afccfe18ef6354df95b70ccd8da861ef635d97",
+    "bytes": 2766
+  },
+  "sources\\samarth\\results\\mean_perturbation.csv": {
+    "sha256": "e08b636bca9b097a0af7f531dd6effedda82b85fa24fd167ad6bdfc4b74ac4f5",
+    "bytes": 7332
+  },
+  "sources\\samarth\\results\\mean_skew_normal.csv": {
+    "sha256": "37b2c6d2781289df180afc06151662f45acff705ba684f700921392d948d61f8",
+    "bytes": 12668
+  },
+  "sources\\samarth\\results\\nd_moment_check.json": {
+    "sha256": "9f3b199cb981d2c53905eb8d2310f41a88ca12df2e4cf775a4e15d9a44652730",
+    "bytes": 556
+  },
+  "sources\\samarth\\results\\summary.json": {
+    "sha256": "25a346629f91aea25ad2501d4d2e7ee860b053cf3305e2b18b6964dd2ab8e937",
+    "bytes": 1001
+  },
+  "sources\\samarth\\results\\test_log.txt": {
+    "sha256": "d0220a48def6a18cd844b90b73c42fe3a8d9104c13d216dfb4cddba4c444359c",
+    "bytes": 99
+  },
+  "sources\\samarth\\run.log": {
+    "sha256": "fbfbb5c1422772ca283346e4acd5c04ffa276bed8e8900f1b05b3e8da04c5935",
+    "bytes": 1342
+  },
+  "sources\\samarth\\run_experiments.py": {
+    "sha256": "1970e5d9510441d4587d36dece4b86d79934506cb128f57fe4bc980c282b046a",
+    "bytes": 14288
+  },
+  "sources\\samarth\\tests\\test_group.py": {
+    "sha256": "b8401ae39328811e2e2e76c47df5ca63fdf13aa61bcf7ba8ac923f49b65a2044",
+    "bytes": 2301
+  },
+  "sources\\samarth\\tests\\test_q17.py": {
+    "sha256": "9e64744acf46cb2cab7713dc72028dc8f110c698a043f488311aeddb25c89967",
+    "bytes": 1772
+  },
+  "sources\\theory\\correlation_theory.pdf": {
+    "sha256": "7e19cba8b05f3be78e8e8aa4b1388b2e5aef6abf38cb06d7680b2a769696ba07",
+    "bytes": 387312
+  },
+  "sources\\theory\\mean_estimation_theory.Rmd": {
+    "sha256": "ea2b78ad64e45891f9803c8eade51f0b55692efd96f17f8c483a9a947472fe70",
+    "bytes": 24916
+  }
+}

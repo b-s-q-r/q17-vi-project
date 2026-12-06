@@ -1,0 +1,33 @@
+DECEMBER 5, 2026 REVISION
+
+Revised the results/discussion, methods and seventh-order appendix against the
+complete Q17 question, collection guidance, teammate sources and latest course
+announcements. The numerical analysis, source files and seven figure pairs were
+retained; no full simulation rerun was needed for this prose revision.
+
+Principal changes:
+- Distinguished the broad Q17 question from its precise uniform-defect reading.
+- Gave Ananya's proposed general correlation theorem its correct scope, separate
+  from the narrower Gaussian, two-dimensional numerical examples.
+- Defined global defects separately from sampled scores, including candidate
+  centers, reference coordinates, supremum factors and oracle validation.
+- Added David's verified tanh comparison terms and distinguished local leading
+  terms from the separate global KL-to-mean inequality.
+- Retained the seventh-order coefficient, high-precision evidence and proof;
+  clarified the loose O(a^6) distinction and proved infinite global reflection
+  defect at every finite center for each nonzero skew-normal shape.
+- Qualified approximate-optimizer comparisons, mixture failures and apparent
+  nonmonotonicity; neither numerical checks nor failures are general proofs.
+- Corrected figure captions and literature attribution, and expanded the actual
+  AI-assisted evaluation, correction and verification narrative.
+- Updated handoff documentation for 13 minutes speaking plus 3 minutes Q&A,
+  the December 6 slide deadline, and the December 11 public GitHub blog.
+- Rebuilt the reader and made long numbered equations scroll within narrow
+  pages. Historical audits and old drafts remain in the working directory but
+  are excluded from the current class-handoff archive.
+
+Verification is recorded in revision_checks.json, reader_visual_checks.json and
+package_checks.json. Original test logs remain evidence of the prior numerical
+validation; their 42 passing tests are not represented as newly rerun tests of
+this documentation revision. The proposed theorem's mathematical validity and
+novelty remain separate from software and packaging checks.

@@ -1,0 +1,434 @@
+---
+title: "Mean Estimation Under (A)symmetry in Gaussian VI"
+subtitle: "Q17 · mean-estimation theory section"
+author: "David Wang"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = "")
+options(digits = 4)
+f3 <- function(x) formatC(x, format = "f", digits = 3)
+f4 <- function(x) formatC(x, format = "f", digits = 4)
+fe <- function(x) formatC(x, format = "e", digits = 1)
+```
+
+Q17 asks for bounds on both the mean error and the correlation error of location–scale VI under approximate symmetry. This section covers the mean. `knitr::purl("mean_estimation_theory.Rmd")` extracts it as a standalone script for the simulation
+
+**Notes for the team.**
+
+- Presentation: In the bounded $\tanh$ example (Section 4), the defect bound $\delta_e \cdot D$ is only about 2.8× the true error, so it is fairly tight. The curvature-only bound is about 70× too large. Takeaway: *not knowing $p_0$ is expensive*.
+- For (simulations): Run `knitr::purl("mean_estimation_theory.Rmd")` once to get a plain R script containing every target and helper. The old function name `asymmetric_mixture_1d()` still works, so existing simulation code does not need to change. Section 8 lists the predictions to test.
+
+# 1. Setup
+
+Let the target be $p(x) = Z_p^{-1} e^{-V(x)}$ on $\mathbb{R}^d$ with mean $\mu_p = \mathbb{E}_p[X]$. Gaussian VI fits $q = \mathcal{N}(\nu, \Sigma)$ by minimizing the reverse KL divergence
+
+$$
+\mathrm{KL}(q \,\|\, p) = \mathbb{E}_q[V(X)] - \tfrac12 \log\det\Sigma + \text{const}.
+$$
+
+At an interior optimum $(\nu_*, \Sigma_*)$, differentiating under the integral (the Bonnet–Price identities) gives two stationarity conditions:
+
+$$
+\text{(S1)}\quad \mathbb{E}_{q_*}[\nabla V(X)] = 0, \qquad \text{(S2)}\quad \mathbb{E}_{q_*}[\nabla^2 V(X)] = \Sigma_*^{-1}.
+$$
+
+The mean error is $\Delta_\mu := \|\nu_* - \mu_p\|_2$. We ask when $\Delta_\mu = 0$, and how large it becomes when symmetry is violated by a *measurable* amount.
+
+# 2. Existing result: exact mean recovery under symmetry
+
+**Theorem (Margossian & Saul, AISTATS 2025, Thm. 8 and Remark 9).** Suppose
+
+1. **Even symmetry:** $p(\mu_p + \zeta) = p(\mu_p - \zeta)$ for all $\zeta \in \mathbb{R}^d$.
+2. **Symmetric family:** $\mathcal{Q}$ is a location family whose base density is even about the origin (Theorem 8). Remark 9 extends this to location–scale families, including full-rank and diagonal (mean-field) Gaussians. Laplace and Student-t bases also qualify.
+3. **Log-concavity:** $\log p$ is concave on $\mathbb{R}^d$ and strictly concave on some open set. No global positive lower bound on the curvature is required.
+4. **Regularity:** the moments and integrals involved are finite, so that the derivative and the integral may be exchanged.
+
+Then the KL objective has a stationary point at $\nu = \mu_p$, and that point is the unique minimizer. VI recovers the mean exactly, even though $q$ is otherwise misspecified.
+
+**Why it works**
+- *Stationarity:* at $\nu = \mu_p$, $\nabla V(\mu_p + \zeta)$ is odd in $\zeta$ while $q$ is even about $\mu_p$. The integrand in (S1) is therefore odd, and the integral is zero.
+- *Uniqueness:* reflection gives the same conclusion. If $(\nu, \Sigma)$ is optimal, so is $(2\mu_p - \nu, \Sigma)$, because $V(2\mu_p - \nu - \Sigma^{1/2}Z) = V(\nu + \Sigma^{1/2}Z)$ and $-Z \overset{d}{=} Z$. A unique minimizer must be its own reflection, so $\nu_* = \mu_p$.
+
+**What each assumption is doing.**
+- *Symmetry* makes (S1) hold at $\nu = \mu_p$. It is the only assumption tied to the mean itself.
+- *Log-concavity* turns "a stationary point" into "the answer." Without it, a symmetric target can have several minimizers that are mirror images of each other (demonstrated below).
+- *Regularity* is technical. It justifies swapping the derivative and the integral.
+- *The symmetric family* matters. A skewed variational family would break the parity argument.
+
+**Related exact-symmetry results.** Margossian, Rankin & Saul extend mean recovery to $f$-divergences and to elliptically symmetric, strictly unimodal targets without log-concavity. Marks, Paccagnan & van der Wilk show more generally that symmetry-compatible statistics are inherited by a *unique* variational minimizer, and that uniqueness cannot be dropped. All of these results assume exact symmetry.
+
+**Demonstration: symmetry without log-concavity.** Take the symmetric mixture $0.5\,\mathcal{N}(-3,1) + 0.5\,\mathcal{N}(3,1)$, whose mean is 0.
+
+```{r functions}
+#Deterministic Gaussian VI in 1D (Gauss-Hermite, no Monte Carlo noise) 
+gauss_hermite_std <- function(n = 120) {
+  J <- matrix(0, n, n)
+  off <- sqrt(seq_len(n - 1))          # probabilists' Hermite recurrence
+  J[cbind(1:(n - 1), 2:n)] <- off
+  J[cbind(2:n, 1:(n - 1))] <- off
+  e <- eigen(J, symmetric = TRUE)
+  w <- e$vectors[1, ]^2
+  list(x = e$values, w = w / sum(w))
+}
+.GH <- gauss_hermite_std(120)
+
+# Minimize KL(N(mu, s^2) || p) = -E_q[log p] - log s + const.
+gaussian_vi_1d <- function(target, init = c(0, 0)) {
+  gx <- .GH$x; gw <- .GH$w
+  neg_elbo <- function(th) {
+    s <- exp(th[2])
+    -sum(gw * target$logpdf(th[1] + s * gx)) - th[2]
+  }
+  grad <- function(th) {
+    s <- exp(th[2])
+    g <- target$grad_logpdf(th[1] + s * gx)
+    c(-sum(gw * g), -sum(gw * g * gx) * s - 1)
+  }
+  fit <- optim(init, neg_elbo, grad, method = "BFGS",
+               control = list(reltol = 1e-14, maxit = 1000))
+  list(mu = fit$par[1], s = exp(fit$par[2]), neg_elbo = fit$value)
+}
+
+# KL(q* || p) for a normalised 1D target: neg_elbo - (1/2) log(2 pi e)
+vi_kl <- function(fit) fit$neg_elbo - 0.5 * log(2 * pi * exp(1))
+
+#Two-component Gaussian mixture: w N(m1, s1^2) + (1 - w) N(m2, s2^2) 
+# Not log-concave. w = 0.5 with m1 = -m2 is symmetric; w != 0.5 is asymmetric.
+gaussian_mixture_1d <- function(w = 0.7, m1 = -2, s1 = 1, m2 = 2, s2 = 1) {
+  log_comps <- function(x) {
+    cbind(log(w)    + dnorm(x, m1, s1, log = TRUE),
+          log1p(-w) + dnorm(x, m2, s2, log = TRUE))
+  }
+  logsumexp2 <- function(l1, l2) pmax(l1, l2) + log1p(exp(-abs(l1 - l2)))
+  logpdf <- function(x) { l <- log_comps(x); logsumexp2(l[, 1], l[, 2]) }
+  grad_logpdf <- function(x) {
+    l <- log_comps(x)
+    r1 <- exp(l[, 1] - logsumexp2(l[, 1], l[, 2]))
+    r1 * (m1 - x) / s1^2 + (1 - r1) * (m2 - x) / s2^2
+  }
+  sample <- function(n) {
+    comp <- runif(n) < w
+    ifelse(comp, rnorm(n, m1, s1), rnorm(n, m2, s2))
+  }
+  list(true_mean = w * m1 + (1 - w) * m2,
+       logpdf = logpdf, grad_logpdf = grad_logpdf, sample = sample)
+}
+asymmetric_mixture_1d <- gaussian_mixture_1d   # old name, kept for compatibility
+
+mixture_fits <- function(w) {
+  mix <- gaussian_mixture_1d(w = w, m1 = -3, m2 = 3)
+  do.call(rbind, lapply(c(-3, 3), function(m0) {
+    fit <- gaussian_vi_1d(mix, init = c(m0, 0))
+    data.frame(weight_w = w, init_mu = m0, mu_vi = fit$mu, s_vi = fit$s,
+               neg_elbo = fit$neg_elbo, true_mean = mix$true_mean)
+  }))
+}
+```
+
+```{r symmetric-mixture}
+mix_sym <- mixture_fits(0.5)
+knitr::kable(mix_sym, digits = 4,
+             caption = "Gaussian VI on the symmetric mixture 0.5 N(-3,1) + 0.5 N(3,1).")
+```
+
+The two starts give mirror-image solutions $\nu_* = \pm `r f3(abs(mix_sym$mu_vi[1]))`$ with identical objective values. There is no unique minimizer, and neither solution is the mean. Symmetry alone is therefore not enough: log-concavity (or a substitute such as strict unimodality) does real work.
+
+# 3. Measuring the violation of symmetry
+
+Q17 asks for bounds in terms of *measurable violations of symmetry*. We use its reflection defect of the potential, computable from $V$ alone, without the normalizer:
+
+$$
+\delta_e(V; a) := \tfrac12 \sup_{z} \big|V(a + z) - V(a - z)\big|.
+$$
+
+It vanishes exactly under even symmetry about $a$, and it is unchanged when a constant is added to $V$.
+
+**Link to the perturbation model.** For $V_\varepsilon = V_s + \varepsilon W$ with $V_s$ even and $W$ odd, $V_\varepsilon(z) - V_\varepsilon(-z) = 2\varepsilon W(z)$, so
+
+$$
+\delta_e(V_\varepsilon; 0) = \varepsilon \sup_z |W(z)|.
+$$
+
+The model parameter $\varepsilon$ becomes a measurable defect whenever $W$ is bounded.
+
+**Caveat: the global supremum is often infinite.**
+
+- For the unbounded perturbation $W(x) = x^3/(1+x^2)$, which grows like $x$, $\delta_e = \infty$.
+- For the skew-normal, $V(z) - V(-z) = \log\Phi(-az) - \log\Phi(az)$, which grows like $a^2 z^2/2$. Hence $\delta_e = \infty$ for every $a \neq 0$.
+- Even a Gaussian target has $\delta_e(V; a) = \infty$ whenever the candidate center $a$ differs from its mean.
+
+A bound stated in $\delta_e$ is vacuous in these cases. We therefore also use a **weighted** version of the defect (Section 4), and we add a bounded perturbation to the test set.
+
+# 4. Beyond symmetry: a perturbation argument
+
+**Setting (1D for clarity; the $d$-dimensional version is identical, see below).** This is the "small perturbation of a symmetric potential" restricted version of Q17:
+
+$$
+V_\varepsilon(x) = V_s(x) + \varepsilon W(x), \qquad V_s \text{ even}, \quad W \text{ odd and smooth with polynomial growth}.
+$$
+
+The main identity only needs $V_s$ convex and strictly convex somewhere, so that the minimizer is unique. The curvature corollary below adds $V_s'' \ge \alpha > 0$. Let $q_0 = \mathcal{N}(0, s_0^2)$ be the VI solution at $\varepsilon = 0$. By Section 2, its mean is exactly 0.
+
+**VI mean.** Apply the implicit function theorem to (S1)–(S2) at $(\nu, s, \varepsilon) = (0, s_0, 0)$.
+
+- $\partial_\nu \mathbb{E}[V'_\varepsilon] = \mathbb{E}_{q_0}[V_s''] = 1/s_0^2$, by (S2).
+- The cross terms $\partial_s \mathbb{E}[V'] = \mathbb{E}[V_s''(s_0 Z)\,Z]$ and $\partial_\nu \mathbb{E}[V''] = \mathbb{E}_{q_0}[V_s''']$ both vanish by parity (even × odd). The mean and scale equations therefore decouple at first order.
+
+This gives $\nu_*(\varepsilon) = -\varepsilon\, s_0^2\, \mathbb{E}_{q_0}[W'(X)] + O(\varepsilon^2)$.
+
+**True mean.** Expand $p_\varepsilon \propto p_0 e^{-\varepsilon W}$ and use $\mathbb{E}_{p_0}[X] = \mathbb{E}_{p_0}[W] = 0$. This gives $\mu_p(\varepsilon) = -\varepsilon\, \mathbb{E}_{p_0}[X W(X)] + O(\varepsilon^2)$.
+
+**Stein rewrite.** Because $q_0$ is Gaussian, Stein's identity gives $s_0^2\, \mathbb{E}_{q_0}[W'(X)] = \mathbb{E}_{q_0}[X W(X)]$. The two first-order terms then have the same form, and the mean error becomes
+
+$$
+\boxed{\;\nu_* - \mu_p = \varepsilon \int_{\mathbb{R}} x\, W(x)\,\big(p_0(x) - q_0(x)\big)\,dx + O(\varepsilon^2)\;}
+$$
+
+In $d$ dimensions the multivariate Stein identity $\Sigma_0\,\mathbb{E}_{q_0}[\nabla W] = \mathbb{E}_{q_0}[X W]$ gives the same formula with $x \in \mathbb{R}^d$.
+
+**Consequences.** The first-order error is a product of two things: *how asymmetric the target is* ($\varepsilon W$) and *how non-Gaussian its symmetric part is* ($p_0 - q_0$, the misfit VI already makes at $\varepsilon = 0$).
+
+1. **Bound in the measurable defect.** For bounded $W$,
+   $$
+   \Delta_\mu \le \delta_e(V_\varepsilon; 0)\cdot D(p_0, q_0) + O(\varepsilon^2), \qquad D(p_0, q_0) := \int |x|\,|p_0(x) - q_0(x)|\,dx.
+   $$
+2. **Curvature-only version.** If $V_s'' \ge \alpha$, then $s_0^2 \le 1/\alpha$ by (S2), and $\mathrm{Var}_{p_0}(X) \le 1/\alpha$ by the Brascamp–Lieb inequality. Hence $D \le \mathbb{E}_{p_0}|X| + \mathbb{E}_{q_0}|X| \le (1 + \sqrt{2/\pi})/\sqrt{\alpha}$, and
+   $$
+   \Delta_\mu \le \big(1 + \sqrt{2/\pi}\big)\,\frac{\delta_e}{\sqrt{\alpha}} + O(\varepsilon^2).
+   $$
+   This is a first-order bound that depends only on the defect and the curvature. It also has the scale dependence that Q17 says any valid bound must have. Flatter targets (small $\alpha$) let the same asymmetry move VI's mean further.
+3. **Gaussian base ⇒ first-order cancellation.** If $p_0$ is Gaussian, then $q_0 = p_0$, so $D = 0$ and the error is $O(\varepsilon^2)$. This explains why mild skewness on a near-Gaussian target barely moves VI's mean (cf. Katsevich & Rigollet, 2024).
+4. **Unbounded $W$.** The same identity gives the weighted defect bound $\Delta_\mu \le \varepsilon \int |x|\,|W(x)|\,|p_0 - q_0|\,dx + O(\varepsilon^2)$. This bound stays finite when $\delta_e = \infty$.
+
+**Numerical check.** Base $V_s = x^2/2 + x^4/12$ (so $\alpha = 1$), with an unbounded perturbation $W = x^3/(1+x^2)$ and a bounded one $W = \tanh x$ (for which $\delta_e = \varepsilon$).
+
+```{r perturbation}
+Vs   <- function(x) x^2 / 2 + x^4 / 12
+dVs  <- function(x) x + x^3 / 3
+pert_target <- function(W, dW, eps) list(
+  logpdf      = function(x) -(Vs(x) + eps * W(x)),
+  grad_logpdf = function(x) -(dVs(x) + eps * dW(x)))
+zero <- function(x) 0 * x
+
+s0 <- gaussian_vi_1d(pert_target(zero, zero, 0))$s
+Z0 <- integrate(function(x) exp(-Vs(x)), -Inf, Inf)$value
+p0 <- function(x) exp(-Vs(x)) / Z0
+q0 <- function(x) dnorm(x, 0, s0)
+D_p0q0 <- integrate(function(x) abs(x) * abs(p0(x) - q0(x)), -Inf, Inf)$value
+crude  <- 1 + sqrt(2 / pi)          # (1 + sqrt(2/pi)) / sqrt(alpha), alpha = 1
+
+true_mean_eps <- function(W, eps) {
+  f <- function(x) exp(-Vs(x) - eps * W(x))
+  integrate(function(x) x * f(x), -Inf, Inf)$value / integrate(f, -Inf, Inf)$value
+}
+
+pert_check <- function(name, W, dW, eps_values, bounded) {
+  stein <- integrate(function(x) x * W(x) * (p0(x) - q0(x)), -Inf, Inf)$value
+  wdef  <- integrate(function(x) abs(x) * abs(W(x)) * abs(p0(x) - q0(x)), -Inf, Inf)$value
+  do.call(rbind, lapply(eps_values, function(eps) {
+    mu  <- gaussian_vi_1d(pert_target(W, dW, eps), init = c(0, log(s0)))$mu
+    err <- mu - true_mean_eps(W, eps)
+    data.frame(W = name, eps = eps,
+               ratio_exact = err / eps, ratio_predicted = stein,
+               abs_error = abs(err),
+               bound_weighted = eps * wdef,
+               bound_defect   = if (bounded) eps * D_p0q0 else Inf,
+               bound_curvature = if (bounded) eps * crude else Inf)
+  }))
+}
+
+eps_values <- c(0.01, 0.05, 0.1, 0.2)
+pert_tab <- rbind(
+  pert_check("x^3/(1+x^2)", function(x) x^3 / (1 + x^2),
+             function(x) (x^4 + 3 * x^2) / (1 + x^2)^2, eps_values, bounded = FALSE),
+  pert_check("tanh(x)", tanh, function(x) 1 / cosh(x)^2, eps_values, bounded = TRUE))
+knitr::kable(pert_tab, digits = 5,
+             caption = "Exact VI (quadrature) vs the first-order formula, and the three bounds.")
+tanh_rows <- pert_tab[pert_tab$W == "tanh(x)", ]
+```
+
+- The first-order formula matches exact VI: $(\nu_* - \mu_p)/\varepsilon$ equals the predicted constant ($`r f4(pert_tab$ratio_predicted[1])`$ for the cubic, $`r f4(tanh_rows$ratio_predicted[1])`$ for $\tanh$) to within the $O(\varepsilon)$ drift.
+- For $\tanh$, the defect bound is $\delta_e \cdot D$ with $D = `r f4(D_p0q0)`$. It exceeds the true error by a factor of about `r round(tanh_rows$bound_defect[1] / tanh_rows$abs_error[1], 1)`.
+- The curvature-only bound needs nothing but $\alpha$, and it is about `r round(tanh_rows$bound_curvature[1] / tanh_rows$abs_error[1])` times too large. The price of not knowing $p_0$ is large.
+
+# 5. A non-asymptotic bound, and why it is loose
+
+For any $q$, $|\mathbb{E}_q X - \mathbb{E}_p X| \le W_1(q, p) \le W_2(q, p)$. If $p$ is $\alpha$-strongly log-concave, Talagrand's inequality gives $W_2^2(q, p) \le \tfrac{2}{\alpha}\,\mathrm{KL}(q \,\|\, p)$. At the VI optimum this gives
+
+$$
+\Delta_\mu \le \sqrt{\frac{2\,\mathrm{KL}(q_* \,\|\, p)}{\alpha}}.
+$$
+
+- **Where it succeeds:** the bound is rigorous and global, valid for any size of asymmetry, and it shows the curvature dependence directly.
+- **Where it fails:** it is blind to symmetry. $\mathrm{KL}(q_* \| p) > 0$ for every non-Gaussian target, including symmetric ones whose mean error is exactly 0. On the skew-normal, the bound is one to two orders of magnitude too large (Table 1, Section 6). The gap grows without limit as $a \to 0$, because the error scales like $a^6$ while the bound scales like $a^3$. Tightening it would require splitting the KL gap into a symmetric part, which cannot move the mean, and an antisymmetric part, which can. We did not find a clean way to do this; the Stein identity of Section 4 performs that split only at first order.
+
+# 6. Skewed test distributions
+
+The skew-normal $p(x) = 2\phi(x)\Phi(ax)$ is symmetric at $a = 0$ and 1-strongly log-concave for every $a$. It therefore satisfies every assumption of Section 2 except symmetry. Every target below is a list with `logpdf()`, `grad_logpdf()`, `sample(n)` and `true_mean`, so it can be passed directly to an ADVI or stochastic-gradient VI implementation.
+
+```{r targets}
+# ---- Skew-normal in 1D: p(x) = (2/omega) phi(z) Phi(a z), z = (x - xi)/omega ----
+skew_normal_1d <- function(a = 0, xi = 0, omega = 1) {
+  delta <- a / sqrt(1 + a^2)
+  b <- delta * sqrt(2 / pi)
+  true_mean <- xi + omega * b
+  true_var  <- omega^2 * (1 - b^2)
+  skewness  <- (4 - pi) / 2 * b^3 / (1 - b^2)^(3 / 2)
+  logpdf <- function(x) {
+    z <- (x - xi) / omega
+    log(2) - log(omega) + dnorm(z, log = TRUE) + pnorm(a * z, log.p = TRUE)
+  }
+  grad_logpdf <- function(x) {
+    z <- (x - xi) / omega
+    ratio <- exp(dnorm(a * z, log = TRUE) - pnorm(a * z, log.p = TRUE))
+    (-z + a * ratio) / omega
+  }
+  sample <- function(n) {
+    u0 <- abs(rnorm(n)); u1 <- rnorm(n)
+    xi + omega * (delta * u0 + sqrt(1 - delta^2) * u1)
+  }
+  list(a = a, xi = xi, omega = omega, delta = delta,
+       true_mean = true_mean, true_var = true_var, skewness = skewness,
+       alpha = 1 / omega^2,
+       logpdf = logpdf, grad_logpdf = grad_logpdf, sample = sample)
+}
+
+# Shape parameter for a target skewness (|skewness| < ~0.995)
+a_for_skewness <- function(target_skew) {
+  f <- function(a) skew_normal_1d(a)$skewness - target_skew
+  uniroot(f, c(-200, 200), tol = 1e-12)$root
+}
+
+# ---- Skew-normal in d dimensions: p(x) = 2 N(x; 0, Sigma) Phi(a'x) ----
+skew_normal_nd <- function(Sigma, a) {
+  Sigma <- as.matrix(Sigma); d <- nrow(Sigma)
+  Prec <- solve(Sigma)
+  Sa <- drop(Sigma %*% a)
+  delta <- Sa / sqrt(1 + sum(a * Sa))
+  R <- chol(Sigma)
+  log_det <- 2 * sum(log(diag(R)))
+  logpdf <- function(x) {
+    x <- matrix(x, ncol = d)
+    quad <- rowSums((x %*% Prec) * x)
+    log(2) - 0.5 * (d * log(2 * pi) + log_det + quad) + pnorm(drop(x %*% a), log.p = TRUE)
+  }
+  grad_logpdf <- function(x) {
+    x <- matrix(x, ncol = d)
+    t <- drop(x %*% a)
+    ratio <- exp(dnorm(t, log = TRUE) - pnorm(t, log.p = TRUE))
+    -(x %*% Prec) + outer(ratio, a)
+  }
+  sample <- function(n) {
+    C <- Sigma - tcrossprod(delta)
+    L <- chol(C + 1e-12 * diag(d))
+    u <- matrix(rnorm(n * d), n, d) %*% L
+    outer(abs(rnorm(n)), delta) + u
+  }
+  list(Sigma = Sigma, a = a, delta = delta,
+       true_mean = sqrt(2 / pi) * delta,
+       alpha = min(eigen(Prec, symmetric = TRUE, only.values = TRUE)$values),
+       logpdf = logpdf, grad_logpdf = grad_logpdf, sample = sample)
+}
+
+# ---- Bounded-asymmetry target: V = x^2/2 + x^4/12 + eps * tanh(x) ----
+# Finite reflection defect delta_e = eps (unnormalised; true mean by quadrature).
+bounded_skew_1d <- function(eps = 0.1) {
+  W <- tanh; dW <- function(x) 1 / cosh(x)^2
+  V <- function(x) x^2 / 2 + x^4 / 12 + eps * W(x)
+  Z <- integrate(function(x) exp(-V(x)), -Inf, Inf)$value
+  sample <- function(n) {               # rejection sampler, envelope N(0, 1)
+    out <- numeric(0)
+    while (length(out) < n) {
+      x <- rnorm(2 * n)
+      keep <- runif(2 * n) < exp(-x^4 / 12 - eps * W(x) - abs(eps))
+      out <- c(out, x[keep])
+    }
+    out[seq_len(n)]
+  }
+  list(eps = eps, defect = eps, alpha = 1,
+       true_mean = integrate(function(x) x * exp(-V(x)), -Inf, Inf)$value / Z,
+       logpdf = function(x) -V(x) - log(Z),
+       grad_logpdf = function(x) -(x + x^3 / 3 + eps * dW(x)),
+       sample = sample)
+}
+```
+
+```{r sweep}
+run_sweep <- function(a_values = c(0, 0.25, 0.5, 1, 2, 3, 5, 7, 10)) {
+  do.call(rbind, lapply(a_values, function(a) {
+    p <- skew_normal_1d(a)
+    fit <- gaussian_vi_1d(p, init = c(p$true_mean, log(sqrt(p$true_var))))
+    kl <- max(vi_kl(fit), 0)
+    err <- fit$mu - p$true_mean
+    data.frame(a = a, skewness = p$skewness, true_mean = p$true_mean,
+               mu_vi = fit$mu, error = err, error_over_sd = err / sqrt(p$true_var),
+               s_vi = fit$s, sd_p = sqrt(p$true_var),
+               kl_bound = sqrt(2 * kl / p$alpha),
+               bound_over_error = if (a == 0) NA else sqrt(2 * kl / p$alpha) / abs(err))
+  }))
+}
+sweep <- run_sweep()
+knitr::kable(sweep, digits = c(2, 3, 4, 4, 6, 4, 3, 3, 3, 0),
+             caption = "Table 1. Gaussian VI on the skew-normal (standard location and scale).")
+
+big <- sweep[sweep$a >= 1, ]
+err_fun <- function(a) {
+  p <- skew_normal_1d(a)
+  gaussian_vi_1d(p, init = c(p$true_mean, log(sqrt(p$true_var))))$mu - p$true_mean
+}
+a_sign <- uniroot(err_fun, c(5, 7), tol = 1e-6)$root
+
+a_small <- c(0.2, 0.3, 0.4, 0.6, 0.8)
+errs <- sapply(a_small, function(a) abs(err_fun(a)))
+slope <- unname(coef(lm(log(errs) ~ log(a_small)))[2])
+r10 <- sweep[sweep$a == 10, ]
+```
+
+- For $a \ge 1$, the KL bound exceeds the true error by a factor between `r round(min(big$bound_over_error))` and `r round(max(big$bound_over_error))`.
+- The error changes sign at $a \approx `r f3(a_sign)`$.
+- For small $a$, the log–log slope of $|\text{error}|$ against $a$ is `r f3(slope)` (theory: 6).
+
+```{r mixture-asym}
+mix_asym <- mixture_fits(0.7)
+knitr::kable(mix_asym, digits = 4,
+             caption = "Gaussian VI on the asymmetric mixture 0.7 N(-3,1) + 0.3 N(3,1).")
+```
+
+```{r nd-check}
+set.seed(0)
+p2 <- skew_normal_nd(matrix(c(1, 0.5, 0.5, 2), 2), c(3, -1))
+rbind(analytic = p2$true_mean, sample_4e5 = colMeans(p2$sample(4e5)))
+```
+
+The 2D skew-normal's analytic mean agrees with the mean of 400,000 samples. The $d$-dimensional sampler can therefore be used directly in simulations.
+
+# 7. Where the argument fails or needs more assumptions
+
+| Issue | What goes wrong |
+|---|---|
+| No log-concavity | Multiple minimizers. In the symmetric mixture (Section 2), VI returns $\pm`r f3(abs(mix_sym$mu_vi[1]))`$ with equal objective values while the mean is 0. In the asymmetric mixture, VI returns $`r f3(mix_asym$mu_vi[1])`$ (global minimum, neg-ELBO $`r f3(mix_asym$neg_elbo[1])`$) or $`r f3(mix_asym$mu_vi[2])`$ (local minimum, neg-ELBO $`r f3(mix_asym$neg_elbo[2])`$), depending on the start. The true mean is $`r mix_asym$true_mean[1]`$. |
+| Infinite global defect | $\delta_e = \infty$ for the skew-normal and for any unbounded $W$, so a bound in $\delta_e$ is vacuous there. The weighted defect of Section 4 covers the perturbative case. A general fix needs localized defects plus separate tail control. |
+| Large asymmetry | The expansion is first order. On the skew-normal the error is not monotone in skewness and changes sign at $a \approx `r f3(a_sign)`$. |
+| Second-order term | Bounding the $O(\varepsilon^2)$ remainder requires the response of $\Sigma_*$ to $\varepsilon$ and third derivatives of $V$. We did not derive it, so the bounds in Section 4 are first-order, not non-asymptotic. |
+| Computability | $D(p_0, q_0)$ requires the symmetric part $p_0$ and its VI fit $q_0$, which have no closed form in general. The curvature-only bound needs only $\alpha$, but it is far looser. |
+| Heavy tails / regularity | Exchanging the derivative and the integral needs moment and growth conditions, which can fail for heavy-tailed targets. |
+
+# 8. Predictions for the simulation
+1. **Symmetric targets:** at $a = 0$ the mean error is zero, up to optimizer and Monte Carlo noise.
+2. **Small skewness:** the error scales like $a^6$, i.e. like skewness$^2$ (quadrature slope `r f3(slope)`). The skew-normal is a Gaussian base plus a cubic perturbation of size $\varepsilon \propto a^3$, so the first-order term cancels.
+3. **Large skewness:**
+   - The mean error stays small relative to the spread: `r round(100 * abs(r10$error_over_sd), 1)`% of $\mathrm{sd}_p$ at $a = 10$.
+   - The standard deviation is visibly underestimated ($s_* = `r f3(r10$s_vi)`$ vs $`r f3(r10$sd_p)`$).
+   - The error changes sign near $a \approx `r f3(a_sign)`$.
+4. **Bounded asymmetry** (`bounded_skew_1d(eps)`): the error is linear in $\varepsilon$, with slope $\approx `r f4(tanh_rows$ratio_predicted[1])`$, and stays below $\varepsilon \cdot D = `r f4(D_p0q0)`\,\varepsilon$.
+5. **Mixtures:**
+   - Results depend on the starting point, and the mean is not recovered.
+   - The symmetric mixture gives mirror-image solutions.
+   - Stochastic optimizers may land in the asymmetric mixture's local minimum.
+
+# References
+- Margossian, C. C., & Saul, L. K. (2025). Variational inference in location-scale families: Exact recovery of the mean and correlation matrix. *AISTATS*, PMLR 258, 3466–3474. arXiv:2410.11067.
+- Margossian, C. C., Rankin, I. E., & Saul, L. K. Generalized guarantees for variational inference in the presence of even and elliptical symmetry. arXiv:2511.01064.
+- Marks, D., Paccagnan, D., & van der Wilk, M. (2026). Symmetry guarantees statistic recovery in variational inference. arXiv:2604.18310.
+- Katsevich, A., & Rigollet, P. (2024). On the approximation accuracy of Gaussian variational inference. arXiv:2301.02168.

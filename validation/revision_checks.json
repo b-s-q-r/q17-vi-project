@@ -1,0 +1,115 @@
+{
+  "checked_at_utc": "2026-12-06T02:51:43.751919+00:00",
+  "revision_scope": "Results/discussion, methods, appendix, reader and handoff documentation",
+  "scientific_files_unchanged": true,
+  "scientific_files_checked": 58,
+  "scientific_sha256": {
+    "data/analysis_cases.csv": "db6c3ac8ccf82948f78bd3955da9e187a5067ea350907d713534d69660573932",
+    "data/analysis_summary.json": "5b796c1158010a8380d2a7643919d7352d33493a06e690aab129a4c57c72b701",
+    "data/diagnostic_rank_summary.csv": "30b5f508feece838cd3bbd8cf39fef19da5c3db34bad882060c17e4e3585e32f",
+    "data/diagnostic_seed_checks.csv": "53de8ab647e62acbe0389e68cc6f672487658e777dbfe684b6a7199d879304b7",
+    "data/high_precision_scaling.csv": "980440b4e37159c6e44c91938b53886f99bc3c7c2723b7928ca0f5c3affce47d",
+    "data/positive_finite_bounds.csv": "4ba69a0b787aeef71278e7ec407fb45efd58f9b861167a83c51931c262372555",
+    "figures/01_mean_reflection.png": "01b7ffd4a47580d828f7dfdfda452fa8cac599d49c83f95d8cb92e8a5d998559",
+    "figures/01_mean_reflection.svg": "6e84b93ef539eaaa8164c26bd8f4146a520ebe098694c6853a5d18d7b815c080",
+    "figures/02_skewness_comparison.png": "b093d0a534b2d194a878ef8665db9c652b9b2a54f938e045fcd1cfea30049211",
+    "figures/02_skewness_comparison.svg": "5ec94616e5facc57ef486731be6e6ea49c906b9adeadb24a84097ee1a14dd4de",
+    "figures/03_correlation_diagnostics.png": "6beb3dbf6d6ebf02033ec1ebf87f49666bae9cebbd5f2ebf9c4949312738d383",
+    "figures/03_correlation_diagnostics.svg": "6c80c36ce6aa68491ab8d4f8b40a93a6519c11ddadce21ef212267c119a1fd9c",
+    "figures/04_correlation_bounds.png": "17e6f8f9b6311dcd3e713287bc7e652e61df75822a02d6c1dfc8952d9751b005",
+    "figures/04_correlation_bounds.svg": "31895bce897856a4e9da02c13a5da43c851b095b0654e19e9c540c7863c2e065",
+    "figures/05_mean_perturbation.png": "dc232513cd8e57aecbd6b4e1a37d38f2f989c0df898ef025db8d5399183352ba",
+    "figures/05_mean_perturbation.svg": "c71f5fa9ef4ee3e9e5a126df3e636f7ee9e4b528c46ae1e4e7b76468bb72b16a",
+    "figures/06_seventh_order.png": "3d850eb145315f4def74df75eea8df835869a6d40c53e3c6526f4c9d24a0e203",
+    "figures/06_seventh_order.svg": "34801d21115c08442058a068d194d73af19baf83f13660121645c0d9d3834bb0",
+    "figures/07_mixture_failure.png": "49d0890859daf9019116cb0169f6dc8afd13301d91abf79ec862c892d63918d7",
+    "figures/07_mixture_failure.svg": "ee20e444f577019cbdb36fd93bfe178660cd50de4f68efb95504f05a9a6b9efa",
+    "sources/samarth/AI_RESEARCH_LOG.md": "bf298357f5ead5c4bee03cab67282d471c9a46f9a9b980a878b0802f7e5dd843",
+    "sources/samarth/COMPUTATIONAL_REPORT.md": "7a05cc4d7634acc40c8390590e21f37e7967eae3e9ec373043388e38833d27a9",
+    "sources/samarth/DATA_DICTIONARY.md": "e9e7d2eb4bc4175c0f8fe167ea88f0b3713a23ee444c70f32cc5ebfa0fa690c6",
+    "sources/samarth/GROUP_HANDOFF.md": "011f2943d7670fe807a7d215ad06c98b5fae8700988034c624b51e637ff37b0e",
+    "sources/samarth/high_precision.log": "75b3ed4d470bd84b9a83c358719d4ac1b2dfb39e41f2bc84f8ac0d39ea83935c",
+    "sources/samarth/high_precision.py": "251a98eeddab110c820dc85e1a54d8773166f89fff59e130539f49066454c227",
+    "sources/samarth/pytest.ini": "c809c969ec7e11b9ff37784e9c6fcc0b7c5148d168e18b05aed797e03fbd6ead",
+    "sources/samarth/README.md": "d5c9756a47312da6af2907df88e205162424646e322a8b192b81a12168363061",
+    "sources/samarth/requirements.txt": "b27a27936222bfc0dd30aceea02d67dadcd69e11c7b8f29fb258a672368d6316",
+    "sources/samarth/run_experiments.py": "1970e5d9510441d4587d36dece4b86d79934506cb128f57fe4bc980c282b046a",
+    "sources/samarth/run.log": "fbfbb5c1422772ca283346e4acd5c04ffa276bed8e8900f1b05b3e8da04c5935",
+    "sources/samarth/q17/__init__.py": "265499478cf0ef113945d7ad78799be0f6e7fba193b61fce4c1d769875888e1b",
+    "sources/samarth/q17/core.py": "2f08797336ddcecff37e1feb8e114d230d850cb4fc940d93b336e5ace036b3d9",
+    "sources/samarth/q17/diagnostics.py": "8cae6dedbf4fdb494e3aaddd3bb3434890fb199a1ad62f270bf9dbe92743b916",
+    "sources/samarth/q17/group.py": "92208c65f601a81edef62cd50d75235aab73c47b7de7541bf3b108bf1b7bad9c",
+    "sources/samarth/q17/targets.py": "789f15211f2a68bf97581e85a35e5bb2fd858ef1d349fe18e0c7909f72c93c81",
+    "sources/samarth/q17/__pycache__/__init__.cpython-312.pyc": "318325143b79c80bf5d69d3199fddeed727fa3757923ab99ed701ffd8885568b",
+    "sources/samarth/q17/__pycache__/core.cpython-312.pyc": "48ac75c6731e842af1a6ac7661e72fea6840230d89b9ec73338045b77184ea46",
+    "sources/samarth/q17/__pycache__/diagnostics.cpython-312.pyc": "9fc3f1c69062429c2b5b16fcc789cf9864e0cff3319fe96ec65a954cf77aaa88",
+    "sources/samarth/q17/__pycache__/group.cpython-312.pyc": "4b7b07ba6e535c7b2c9c4b60d4df77019e3bfde8737992ae3fe437ba41473b7b",
+    "sources/samarth/q17/__pycache__/targets.cpython-312.pyc": "a9ecc81f218f1a002da2c30a0539227728609cff9cc2af20f712886a16391efb",
+    "sources/samarth/results/correlation_correlation.csv": "1f4f87dc12a8a8c9f2fbf24edb7fba7b1b0112c5742b861fb6623ba652c16a27",
+    "sources/samarth/results/diagnostic_analysis.csv": "4a2e5670910ad20f4d8a091c89032b84fd46a8fd34f85fe485b445e233ed8195",
+    "sources/samarth/results/experiments.csv": "4a2e5670910ad20f4d8a091c89032b84fd46a8fd34f85fe485b445e233ed8195",
+    "sources/samarth/results/high_precision.json": "59cf3683854f7a5cc7e3080ca34f9962a686a1b43dd8be60f0c7a03b31573ce1",
+    "sources/samarth/results/matrices.json": "7af704cf3bf9ff012f84104d3cb6425da2b83626750a783c2723781653e7f999",
+    "sources/samarth/results/mean_mixture.csv": "42ba8778490240e4ddc872a938afccfe18ef6354df95b70ccd8da861ef635d97",
+    "sources/samarth/results/mean_perturbation.csv": "e08b636bca9b097a0af7f531dd6effedda82b85fa24fd167ad6bdfc4b74ac4f5",
+    "sources/samarth/results/mean_skew_normal.csv": "37b2c6d2781289df180afc06151662f45acff705ba684f700921392d948d61f8",
+    "sources/samarth/results/nd_moment_check.json": "9f3b199cb981d2c53905eb8d2310f41a88ca12df2e4cf775a4e15d9a44652730",
+    "sources/samarth/results/summary.json": "25a346629f91aea25ad2501d4d2e7ee860b053cf3305e2b18b6964dd2ab8e937",
+    "sources/samarth/results/test_log.txt": "d0220a48def6a18cd844b90b73c42fe3a8d9104c13d216dfb4cddba4c444359c",
+    "sources/samarth/tests/test_group.py": "b8401ae39328811e2e2e76c47df5ca63fdf13aa61bcf7ba8ac923f49b65a2044",
+    "sources/samarth/tests/test_q17.py": "9e64744acf46cb2cab7713dc72028dc8f110c698a043f488311aeddb25c89967",
+    "sources/samarth/tests/__pycache__/test_group.cpython-312-pytest-9.2.0.pyc": "b29c8cbde1b40ecc644fda46f5a89274de15933c192a37837ad498bbaf284dfe",
+    "sources/samarth/tests/__pycache__/test_q17.cpython-312-pytest-9.2.0.pyc": "72f8794542df569fce23874a380357ff0c26440524093f568e01b3e2c25810fa",
+    "sources/theory/correlation_theory.pdf": "7e19cba8b05f3be78e8e8aa4b1388b2e5aef6abf38cb06d7680b2a769696ba07",
+    "sources/theory/mean_estimation_theory.Rmd": "ea2b78ad64e45891f9803c8eade51f0b55692efd96f17f8c483a9a947472fe70"
+  },
+  "reader_matches_current_documents": true,
+  "local_document_links_checked": 34,
+  "reader_anchors_checked": 3,
+  "embedded_figures": 7,
+  "embedded_png_dimensions": [
+    [
+      2538,
+      1754
+    ],
+    [
+      2753,
+      1027
+    ],
+    [
+      2520,
+      1754
+    ],
+    [
+      2538,
+      1134
+    ],
+    [
+      2539,
+      1049
+    ],
+    [
+      3028,
+      1070
+    ],
+    [
+      2520,
+      1134
+    ]
+  ],
+  "python_files_parsed": 9,
+  "math_delimiters_balanced": true,
+  "reader_visual_checks_passed": true,
+  "rendered_math_expressions": 158,
+  "desktop_and_mobile_no_page_overflow": true,
+  "document_sha256": {
+    "README.md": "6484ac15dad4b7f94433bc981b0cb0f9e0a0b1b9aaa8d9501c6e11cf93d83ce5",
+    "results_discussion.md": "86b6e5909932c6d461b2e1c2fc9eef41ea2da2888ab926fc89a873da376c04ed",
+    "analysis_methods.md": "d5c500c64926b889fa7d865c20e51108fab85574230b19f700c3d707e98db5c7",
+    "appendix_seventh_order.md": "b043125a9bf744ec1d39e445191b2e1296337b0c15b3c2585136ce51760618d2"
+  },
+  "reader_sha256": "f910017b142f1d685dd4e2ba0fa7bc4bef1ac8427fb1d2c2ef97fb5159c11ead",
+  "independent_content_review": "Displayed numerical values, ranks, case counts, test breakdown and tanh comparison checked against saved data; scope wording reviewed separately.",
+  "full_simulations_rerun_for_revision": false,
+  "prior_test_evidence": "42 passing tests retained in validation/tests.log; not presented as fresh tests of this prose revision."
+}

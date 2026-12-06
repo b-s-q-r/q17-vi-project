@@ -1,0 +1,7 @@
+r coefficients: [(1)*k^1, (-1)*k^2, (-1/2)*k^1 + (1)*k^3, (2/3)*k^2 + (-1)*k^4, (1/8)*k^1 + (-5/6)*k^3 + (1)*k^5, (-7/30)*k^2 + (1)*k^4 + (-1)*k^6, (-1/48)*k^1 + (133/360)*k^3 + (-7/6)*k^5 + (1)*k^7, (2/35)*k^2 + (-8/15)*k^4 + (4/3)*k^6 + (-1)*k^8]
+VI mean coefficients a^1,3,5,7: [(1)*k^1, (-1/2)*k^1, (3/8)*k^1, (-5/16)*k^1 + (2/3)*k^3 + (-7/3)*k^5 + (2)*k^7]
+VI variance coefficients a^0,2,4,6: [(1)*k^0, (-1)*k^2, (1)*k^2, (-3/2)*k^2 + (2)*k^4 + (-2)*k^6]
+Signed error a^7 coefficient: (2/3)*k^3 + (-7/3)*k^5 + (2)*k^7
+Factored coefficient: k^3*(2*k^2-1)*(3*k^2-2)/3
+Numerical value: -0.0041702618654210211
+Exact symbolic residual checks passed.

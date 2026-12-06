@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Q17 research blog: approximate symmetry, mean and correlation accuracy in variational inference, diagnostic experiments, and a seventh-order skew-normal finding.">
+<meta name="theme-color" content="#193247"><title>Symmetry and variational inference · Q17</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="assets/site.js"></script>
+<script defer id="mathjax-loader" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" onerror="document.getElementById('math-note').hidden=false"></script>
+</head><body><a class="skip" href="#main">Skip to article</a><div class="topbar"><a href="index.html">Data Mining · Fall 2026</a><span>Q17 · Group research blog</span></div><header class="masthead"><p class="kicker">Approximate symmetry &amp; variational inference</p><h1>How much does symmetry protect variational inference?</h1><p class="subtitle">Mean and correlation accuracy: theory, diagnostic experiments, and a seventh-order surprise.</p><p class="authors">David Wang · Bryan · Ananya · Samarth</p><p class="draft-note">First group draft · 5 December 2026 · Q17<br>Prepared for team review; original sources, numerical evidence, and limitations are included.</p><div class="hero-links"><a href="#results">Read the results ↓</a><a href="appendix.html">Seventh-order derivation ↗</a><a href="downloads/q17_reproducibility.zip" download>Download code &amp; data ↓</a></div></header><div class="layout"><aside class="toc"><nav aria-label="Table of contents"><details open><summary>On this page</summary><ol><li><a href="#abstract">Abstract</a></li><li><a href="#overview">1 · Question & contribution</a></li><li><a href="#background">2 · Background & setting</a></li><li><a href="#correlation-theory">3 · Correlation theory</a></li><li><a href="#mean-theory">4 · Mean theory</a></li><li><a href="#methods">5 · Methods</a></li><li><a href="#results">6 · Results</a></li><li><a href="#ai-process">7 · Working with AI</a></li><li><a href="#discussion">8 · Discussion</a></li><li><a href="#contributions">9 · Contributions</a></li><li><a href="#references">References</a></li></ol><div class="toc-extra"><a href="appendix.html">Derivation appendix ↗</a><a href="downloads/q17_reproducibility.zip">Code &amp; data ↓</a></div></details></nav></aside><main id="main"><p id="math-note" class="math-note" hidden>Equation rendering could not load. The formulas below remain available as TeX. Connect to the internet and reload to render them.</p><noscript><p class="math-note">JavaScript is disabled. All article text and figures are available; equations are shown as TeX.</p></noscript><section id="abstract" class="abstract"><h2>Abstract</h2><p>Variational inference can recover a target's mean or correlations exactly under appropriate symmetry, even when the approximation has the wrong overall shape. We investigate what survives when symmetry is only approximate. Our group combines a proposed general correlation-stability theorem, local Gaussian mean calculations, and 66 selected numerical configurations.</p><p>The correlation bound vanishes with a global elliptical-symmetry defect but is conservative in our examples. Reflection and rotation scores track errors within some families, yet reversals and a mixture failure show why sampled scores are not certificates. For the standard skew-normal with both Gaussian mean and variance optimized, a separate stationarity expansion gives a seventh-order leading mean error. High-precision calculations corroborate this and distinguish near-sixth-order finite-range slopes from the limiting behavior.</p><p>The scope is uneven by design: the correlation theorem allows general admissible spherical bases, whereas the experiments and local mean results are Gaussian. A general mean-defect bound and a general procedure for certifying global defects from sampled diagnostics remain open in this project.</p></section><section id="overview" aria-labelledby="overview-title">
+<h2 id="overview-title">1. The question: accurate statistics from an imperfect approximation</h2>
+<p>Bayesian learning often produces a posterior distribution that is difficult to work with directly. Variational inference (VI) replaces it with a member of a simpler family. This raises a practical question: if the approximation has the wrong overall shape, can we still trust its mean or the dependencies it reports between variables?</p>
+<p>The starting paper by Margossian and Saul gives a striking answer under exact symmetry. With the appropriate convexity and variational-family assumptions, reflection symmetry yields the correct mean, and elliptical symmetry yields the correct correlation matrix. Correct correlations do not imply correct variances, covariance magnitudes, or tails <a href="#ref-ms">[2]</a>. The authors then ask what happens for nearly symmetric or highly asymmetric targets, and whether measurable asymmetry can help bound or diagnose VI error.</p>
+<p>We investigate that question through complementary theory and computation. The distinction between <em>an error bound</em> and <em>a useful warning signal</em> runs through the project. A mathematical bound must hold throughout its stated class. A sampled diagnostic can reveal a pattern without ruling out failure elsewhere.</p>
+<p>The challenge is that the cancellation underlying an exact-symmetry proof disappears as soon as the target changes. A quantitative result must control both the movement of the best variational fit and the movement of the target statistic; a practical check must also account for regions its samples miss. The starting paper establishes exact-recovery results and explores empirical asymmetry, but leaves this quantitative approximate-symmetry problem as an open direction. Its exact arguments do not themselves provide Q17's global-defect bounds or a sample-based certificate.</p>
+<div class="plain-language"><h3>In plain language</h3><p>Imagine summarizing a complicated cloud of probability with a bell curve. The bell curve can be too narrow and still get the center right. Symmetry helps explain when that happens. We ask how much that protection survives when symmetry is disturbed—and whether an inexpensive check can tell us when the summary is misleading.</p></div>
+<div class="table-wrap"><table><caption>What the project establishes, and what it does not</caption><thead><tr><th>Part of the question</th><th>Our contribution</th><th>Scope</th></tr></thead><tbody>
+<tr><td>Correlation stability</td><td>A proposed bound that vanishes with global elliptical defect</td><td>General admissible spherical base; full scale matrix and location jointly optimized</td></tr>
+<tr><td>Mean accuracy</td><td>Local perturbation comparison and a seventh-order skew-normal expansion</td><td>Restricted Gaussian problems with joint mean/variance optimization</td></tr>
+<tr><td>Practical diagnostics</td><td>Reflection, rotation, and skewness comparisons, including failures</td><td>Selected synthetic targets; no universal score-to-error certificate</td></tr>
+</tbody></table></div>
+<p>The general mean bound in Q17's specified class and a general conversion from sampled scores to certified defects remain unresolved in this project. Our correlation result is presented as a proposed theorem, with its proof and assumptions available for review; numerical agreement is not a proof or an independent novelty assessment.</p>
+</section>
+
+<!-- Provenance: Q17 original artifact §§2–3.3 and 4.1; original Ananya manuscript pp.1–5;
+     original David mean_estimation_theory.Rmd §§1–5,7. Scope and qualifications checked
+     against the retained source audits. Numerical results and seventh-order proof belong elsewhere. -->
+<section id="background">
+  <h2>2. Background: what can symmetry protect?</h2>
+
+  <p>Variational inference replaces a difficult target distribution with a member of a simpler family. Write the target as \(p(x)=Z_p^{-1}e^{-V(x)}\), where \(V\) is its potential and \(Z_p\) makes the density integrate to one. Reverse-KL variational inference chooses \(q\) to minimize \(\operatorname{KL}(q\Vert p)\). A good value of this objective does not automatically imply accurate means, variances, or tails. The question here is whether symmetry protects particular statistics even when the approximating distribution is misspecified.</p>
+
+  <h3>The family and the statistic both matter</h3>
+
+  <p>In <a href="#ref-q17">Q17’s precise mean-recovery setting</a>, the family consists of translations \(X=\nu+Z\) of a fixed positive, even base density \(q_0\) with finite first moment. Its scale stays fixed. For the correlation question, the base is spherical and the family is \(X=\nu+AZ\), where \(A=A^\top\succ0\) varies over all positive-definite matrices. Normalizing \(\mathbb E[ZZ^\top]=I\) gives \(\mathbb E_qX=\nu\) and \(\operatorname{Cov}_q(X)=A^2\). With finite base entropy, the joint optimization reduces, up to constants, to</p>
+
+  \[
+  J_V(\nu,A)=\mathbb E_{Z\sim q_0}[V(\nu+AZ)]-\log\det A.
+  \]
+
+  <p>Let \(\mu_p\) and \(\Sigma_p\) denote the target mean and covariance. For an exact optimizer \((\nu_*,A_*)\), the errors are</p>
+
+  \[
+  \Delta_\mu=\|\nu_*-\mu_p\|_2,\qquad
+  \Delta_{\mathrm{corr}}=\|\mathcal R(A_*^2)-\mathcal R(\Sigma_p)\|_F,
+  \qquad \mathcal R(C)=\operatorname{Diag}(C)^{-1/2}C\operatorname{Diag}(C)^{-1/2}.
+  \]
+
+  <p><a href="#ref-ms">Margossian and Saul</a> show that, under their regularity and log-concavity assumptions, reflection symmetry gives exact mean recovery and elliptical symmetry gives exact correlation recovery. Correlation recovery is weaker than covariance recovery: multiplying a covariance matrix by a positive scalar leaves its correlation matrix unchanged. Later work by <a href="#ref-mrs">Margossian, Rankin, and Saul</a> extends exact-symmetry guarantees to other divergences and weaker target assumptions. <a href="#ref-marks">Marks and colleagues</a> study how symmetry and uniqueness constrain recovered statistics. <a href="#ref-kr">Katsevich and Rigollet</a> give Gaussian-VI accuracy bounds using derivative and concentration conditions. These results motivate, but do not automatically answer, the approximate-symmetry question.</p>
+
+  <p>The mean result has a simple intuition: at the symmetry center, contributions to the location gradient cancel in opposite pairs. Convexity makes this stationary point the minimizing location. For an elliptical target, removing its center and shape leaves a spherical problem with no preferred direction. The fitted scale can still be wrong, but only by a common factor, which correlation ignores. Without the relevant assumptions, symmetry alone is insufficient: different equally good fits can favor different parts of a target.</p>
+
+  <h3>From a broad research direction to a precise defect</h3>
+
+  <p>The original authors ask how measurable asymmetry relates to VI error and whether it can support diagnostics. Q17’s editors choose one precise formulation using global potential defects. This is a particular reading of the broader question, not a set of conditions imposed by the original authors.</p>
+
+  <p>For a candidate center \(b\), define the reflection defect. For a candidate shape \(LL^\top\), with \(L=L^\top\succ0\), first transform the potential and average over the orthogonal group:</p>
+
+  \[
+  \delta_e(V;b)=\frac12\sup_z|V(b+z)-V(b-z)|,
+  \qquad U(y)=V(b+Ly),
+  \]
+  \[
+  \bar U(y)=\int_{O(d)}U(Oy)\,dH(O),\qquad
+  \delta_\ell(V;b,L)=\sup_y|U(y)-\bar U(y)|.
+  \]
+
+  <p>Here \(H\) is Haar probability measure, covering rotations and reflections. The candidates need not be the unknown target moments. Additive constants in \(V\) cancel, so the normalizer is unnecessary. However, these definitions inspect all of space: a small sampled percentile does not certify either supremum.</p>
+
+  <p>Q17 asks for bounds that vanish with the defect, uniformly over targets sharing declared finite curvature, scale, moment, or tail parameters. Those parameters cannot involve or be computed from the unknown optimizer, its error, or the defect itself. Infinite defects may yield vacuous bounds. Constructing a practical procedure that certifies a finite defect is a related, separate goal.</p>
+
+  <h3>What is already known in restricted settings</h3>
+  <p><a href="#ref-q17">Q17's editors list restricted calculations in §4.2</a>, separately from the published literature. They are important baselines for interpreting our progress:</p>
+  <ul>
+    <li>For a fixed-scale location family, global strong convexity can turn an averaged-gradient asymmetry into a mean-error bound. The stated calculation still uses the unknown target mean and a population expectation, so it is not directly a computable diagnostic.</li>
+    <li>For a Gaussian family near one fixed radial reference potential, a small uniformly bounded perturbation can control the fit and target moments without a global curvature lower bound. This already supplies a restricted perturbation route; it does not cover arbitrary bases and symmetric references.</li>
+    <li>If the asymmetric part vanishes outside a known ball and has a known Lipschitz bound inside, a finite grid with an explicit grid-error allowance can certify the defect. General tail coverage remains a separate obstacle.</li>
+  </ul>
+  <p>Q17 also explains why an absolute mean-error bound cannot depend on the defect alone: rescaling can keep the error away from zero while the defect shrinks. Declared scale or curvature information is essential. Restricting attention to the mean alone still leaves the general mean bound unresolved. Our mean calculations are restricted progress; Ananya's proposed theorem instead addresses the full correlation class. Our sampled scores do not extend the bounded-region certificate to unrestricted tails.</p>
+</section>
+
+<section id="correlation-theory">
+  <h2>3. A proposed general correlation-stability theorem</h2>
+
+  <p><a href="#ref-ananya">Ananya’s manuscript</a> (<a href="sources/theory/correlation_theory.pdf">original PDF</a>) addresses the full correlation branch of that precise formulation. The proof permits arbitrary admissible spherical bases; it is not restricted to the Gaussian examples used later in our experiments. It also optimizes location and the entire scale matrix, rather than replacing the problem with diagonal-covariance VI.</p>
+
+  <h3>Assumptions and conclusion</h3>
+
+  <p>Assume \(V\) is finite, differentiable, convex everywhere, and strictly convex on a nonempty open set, with \(0&lt;Z_p&lt;\infty\). The positive spherical base has finite differential entropy and \(\mathbb E[ZZ^\top]=I\). At least one feasible \((\nu,A)\) must have finite \(\mathbb E[V(\nu+AZ)]\). These conditions support a finite attained minimum; a positive global curvature lower bound is not required.</p>
+
+  <p>For \(t&gt;0\), let \(r_-(t)&lt;1&lt;r_+(t)\) be the two positive roots of \(r-1-\log r=2t\), and set both roots to one at zero. Define</p>
+
+  \[
+  h(t)=\max\{1-r_-(t)^2,\ r_+(t)^2-1\},
+  \]
+  \[
+  B_c(t;d)=2\sqrt{d(d-1)}\min\{1,\ h(t)+e^{2t}-1\}.
+  \]
+
+  <p>For every candidate \((b,L)\) and every exact minimizer, the proposed conclusion is</p>
+
+  \[
+  \Delta_{\mathrm{corr}}\le B_c\bigl(\delta_\ell(V;b,L);d\bigr).
+  \]
+
+  <p>The bound is zero at zero defect and is \(O(\sqrt t)\) as \(t\downarrow0\), for fixed dimension. At infinite defect it is defined as the universal cap \(2\sqrt{d(d-1)}\). That cap is not asserted to be sharp in every dimension; in two dimensions it is \(2\sqrt2\). The final expression depends only on dimension and defect, with no unknown optimizer or candidate condition number.</p>
+
+  <h3>Why the proof can avoid global strong convexity</h3>
+
+  <p>The argument separates movement of the variational fit from movement of the target covariance. First, standardize using the candidate center and shape. Spherical symmetry of the base and a polar decomposition preserve the full family under this transformation. Averaging \(U\) produces a radial reference potential. Convexity allows an optimizer for this reference to be averaged over the orthogonal group, giving location zero and scale \(\gamma I\).</p>
+
+  <p>If \(\delta=\delta_\ell\) is finite, the original and reference objectives differ by at most \(\delta\) at every parameter pair in their common finite-objective domain. The original optimizer therefore has reference-objective gap at most \(2\delta\). Convexity along the segment joining the two fits, together with the log-determinant term, gives</p>
+
+  \[
+  \sum_{i=1}^d\left(r_i-1-\log r_i\right)\le2\delta,
+  \qquad r_i=\lambda_i(T_*)/\gamma.
+  \]
+
+  <p>Here \(T_*\) is the standardized variational scale. Each summand is nonnegative, so the root bounds control every relative eigenvalue. This is the source of \(h(\delta)\); it controls scale without assuming a global strong-convexity constant for the potential.</p>
+
+  <p>Separately, the normalized target and radial-reference densities satisfy \(e^{-2\delta}\le p/\bar p\le e^{2\delta}\). Comparing \(\inf_c\mathbb E[(u^\top X-c)^2]\) under the two densities controls their covariances even if their means differ. A relative covariance perturbation bound then controls correlation matrices. Both reference covariances are scalar multiples of the candidate shape, so their unknown scalar factors cancel. Combining these comparisons and the universal cap yields \(B_c\).</p>
+
+  <p>The existence argument is also important. An integrable log-concave target has an exponential tail envelope, giving a linear lower bound on \(V\). This makes the objective coercive, while \(-\log\det A\) prevents finite sublevels from approaching singular scales. Lower semicontinuity and one finite feasible value then give attainment.</p>
+
+  <p>This is a proposed general theorem, not a claim of independently established novelty. It concerns exact optimizers. With a certified numerical objective gap \(\tau\), the manuscript replaces \(h(\delta)\) by \(h(\delta+\tau/2)\); the target-covariance term stays unchanged. A stopping flag or small gradient is not such a certificate. The theorem also does not supply a general algorithm for obtaining the global defect.</p>
+</section>
+
+<section id="mean-theory">
+  <h2>4. Local Gaussian mean accuracy</h2>
+
+  <p><a href="#ref-david">David’s mean analysis</a> (<a href="sources/theory/mean_estimation_theory.Rmd">original R Markdown</a>) studies a narrower perturbation problem. In one dimension, write \(V_\varepsilon=V_s+\varepsilon W\), where \(V_s\) is even and \(W\) is odd. Let \(p_s\propto e^{-V_s}\), and let \(g_s=\mathcal N(0,s_0^2)\) be its optimal Gaussian approximation. We use \(g_s\), rather than \(q_0\), to distinguish this fitted reference from the prespecified base defining Q17’s variational family.</p>
+
+  <h3>A first-order comparison of two moving means</h3>
+
+  <p>The calculation requires a normalizable smooth perturbation neighborhood, integrable derivatives and moments, and an appropriately identified optimizing branch with a nonsingular stationarity system. Smooth polynomial growth of \(W\) alone is insufficient. Both Gaussian mean and variance are optimized.</p>
+
+  <p>Differentiating the variational stationarity equations at the symmetric reference gives first-order mean response \(-s_0^2\mathbb E_{g_s}[W'(X)]\). Differentiating the normalized target gives \(-\mathbb E_{p_s}[XW(X)]\). Gaussian integration by parts rewrites the first quantity as \(-\mathbb E_{g_s}[XW(X)]\). Subtraction yields</p>
+
+  \[
+  \mu_{\mathrm{VI}}-\mu_p
+  =\varepsilon\int xW(x)\{p_s(x)-g_s(x)\}\,dx+O(\varepsilon^2).
+  \]
+
+  <p>Thus the leading error depends on the perturbation and on how the symmetric reference differs from its Gaussian approximation. When the reference is already Gaussian, this first-order coefficient vanishes. That cancellation does not, by itself, identify the next nonzero order.</p>
+
+  <h3>Leading comparison terms are not global error bounds</h3>
+
+  <p>Taking absolute values bounds the leading contribution by \(|\varepsilon|\int|xW(x)|\,|p_s-g_s|\,dx\). If \(W\) is bounded, \(\delta_e(V_\varepsilon;0)=|\varepsilon|\sup|W|\), giving the coarser comparison \(\delta_e D\), where \(D=\int|x|\,|p_s-g_s|\,dx\). If the reference satisfies \(V_s''\ge\alpha_s&gt;0\), variance bounds give the still coarser term</p>
+
+  \[
+  \frac{1+\sqrt{2/\pi}}{\sqrt{\alpha_s}}\,
+  \delta_e(V_\varepsilon;0).
+  \]
+
+  <p>These expressions discard progressively more information about the reference mismatch. They retain an unquantified remainder and are not established finite-\(\varepsilon\) upper bounds on the full error. Also, \(\alpha_s\) belongs to the reference, not automatically the perturbed target. For the quartic reference with a tanh perturbation, \(V_s''\ge1\), whereas an available target bound is \(V_\varepsilon''\ge1-4|\varepsilon|/(3\sqrt3)\).</p>
+
+  <p>The tanh example has finite reflection defect at center zero. The unbounded rational perturbation \(W(x)=x^3/(1+x^2)\) instead has infinite global defect at nonzero \(\varepsilon\), although its weighted first-order integral is finite. Candidate choice matters: shifting the quartic reference away from zero introduces a cubic term in the reflection difference, so even tanh has infinite defect at a nonzero candidate center.</p>
+
+  <p>David also records the genuine global inequality \(\|\mathbb E_qX-\mathbb E_pX\|\le\sqrt{2\operatorname{KL}(q\Vert p)/\alpha_p}\) for strongly log-concave targets. It does not solve the symmetry-defect problem: KL can remain positive at exact symmetry. The local analysis is useful partial progress, but neither result establishes Q17’s general mean bound for arbitrary even bases and fixed-scale location families.</p>
+</section>
+
+<section id="methods" aria-labelledby="methods-heading">
+  <h2 id="methods-heading">5. Methods: from targets to diagnostic comparisons</h2>
+
+  <p>Samarth's v3 implementation provides the experiment definitions and saved fits; Bryan's analysis adds diagnostic comparisons, sensitivity checks and synthesis. All numerical experiments use Gaussian VI in one or two dimensions, optimizing the mean and full covariance. The correlation simulations illustrate Ananya's proposed general spherical-base theorem; they do not restrict its mathematical scope to Gaussians. The <a href="#ref-samarth">computational handoff</a> and <a href="analysis_methods.md">detailed analysis guide</a> record the implementation and data fields.</p>
+
+  <p>The 66 configurations comprise 41 mean-focused cases and 25 correlation-focused cases:</p>
+
+  <div class="table-wrap"><table>
+    <caption>Experiment inventory. A configuration is a parameter setting and, for mixtures, an initialization.</caption>
+    <thead><tr><th scope="col">Group</th><th scope="col">Families and counts</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mean</th><td>1D skew-normal: 18; 2D skew-normal: 5; tanh: 6; rational cubic: 6; mixture fits: 6</td><td>41</td></tr>
+      <tr><th scope="row">Correlation</th><td>A, bounded cosine: 8; B, coordinate quartic: 7; C, radial quartic: 5; D, averaged shifted radial: 5</td><td>25</td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="target-definitions">
+    <summary>Exact target definitions and experimental settings</summary>
+    <p>All densities below are normalized implicitly unless a normalizing formula is shown. The skew-normal family is</p>
+    <div class="equation">\[
+      p_a(x)=2\phi_d(x;0,C)\Phi(a^\top x),
+    \]</div>
+    <p>where \(\phi_d\) is the Gaussian density and \(\Phi\) the standard normal distribution function. In 1D, \(C=1\) and the 18 shapes span \(a=0\) to \(10\). In 2D,</p>
+    <div class="equation">\[
+      C=\begin{pmatrix}1&0.5\\0.5&2\end{pmatrix},\qquad
+      a=s(3,-1)^\top,\qquad s\in\{0,0.25,0.5,1,2\}.
+    \]</div>
+    <p>Here \(C\) is the Gaussian kernel covariance, not the skew-normal target covariance.</p>
+    <p>The two perturbation families have \(p_\varepsilon(x)\propto e^{-V_\varepsilon(x)}\), with</p>
+    <div class="equation">\[
+      V_\varepsilon(x)=\frac{x^2}{2}+\frac{x^4}{12}+\varepsilon W(x),
+      \qquad W(x)=\tanh x\ \text{or}\ \frac{x^3}{1+x^2}.
+    \]</div>
+    <p>Each uses \(\varepsilon\in\{0,0.001,0.01,0.05,0.1,0.2\}\). The mixture stress tests use \(w\mathcal N(-3,1)+(1-w)\mathcal N(3,1)\), with \(w=0.5\) or \(0.7\). Each target is fitted from initial means \(-3,0,3\), all with initial standard deviation one.</p>
+    <p>For correlation A–D, set \(y=B^{-1}x\), \(r^2=\|y\|^2\), \(t=y_2\), and \(e_2=(0,1)^\top\). The implemented factor and potentials are</p>
+    <div class="equation">\[
+      B=\frac1{\sqrt2}\begin{pmatrix}\sqrt2&-1\\\sqrt2&1\end{pmatrix},
+      \qquad V(x)=W_\varepsilon(B^{-1}x),
+    \]</div>
+    <div class="equation">\[
+      \begin{aligned}
+      W_A(y)&=\tfrac12r^2+\varepsilon(1-\cos t),\\
+      W_B(y)&=\tfrac12r^2+\tfrac{\varepsilon}{4}t^4,\\
+      W_C(y)&=\tfrac12r^2+\tfrac{\varepsilon}{4}r^4,\\
+      W_D(y)&=\tfrac12\!\left(\sqrt{1+\|y-\varepsilon e_2\|^2}
+                   +\sqrt{1+\|y+\varepsilon e_2\|^2}\right).
+      \end{aligned}
+    \]</div>
+    <p>The transformation creates correlated coordinates even when the baseline in \(y\) is spherical. A and B perturb only the second transformed coordinate; C changes radial shape while preserving elliptical symmetry. D averages two translated smooth radial potentials, rather than mixing two densities.</p>
+    <p>These are the active v3 targets. A uses \(0\le\varepsilon\le0.9\), inside the strongly convex range \(0\le\varepsilon<1\), since \(\nabla^2W_A\succeq(1-\varepsilon)I\). B and C are strongly convex for their nonnegative settings. D is strictly convex everywhere and grows linearly in the tails, but its curvature tends to zero at infinity: no positive global strong-convexity constant exists. Its role is therefore to examine a case beyond uniformly positive curvature. The <a href="data/analysis_cases.csv">66-case table</a> lists every parameter value and initialization.</p>
+  </details>
+
+  <p>These are deliberately selected cases, not independent population trials. Mixture starts assess optimization sensitivity for the same target. We compare families separately rather than pooling their differently defined parameters into one regression.</p>
+
+  <h3>Fitting and reference moments</h3>
+  <p>The source optimizer represents \(X=\mu+FZ\), with \(Z\sim\mathcal N(0,I)\) and a lower-triangular \(F\) with positive diagonal. Its covariance is \(FF^\top\); all free entries are optimized. This fitted factor is distinct from the target's Gaussian-kernel covariance \(C\) above. Deterministic Gauss–Hermite quadrature evaluates expectations, and L-BFGS-B uses analytical gradients. Alternate quadrature orders and starting values assess numerical sensitivity.</p>
+
+  <p>Skew-normal and mixture target moments are analytical. The perturbation targets use adaptive quadrature; correlation A/B use one-dimensional moment integrals, C radial integrals, and D two-dimensional quadrature. D's finite integration cutoff and order comparisons provide numerical evidence, not a rigorous tail certificate. An additional 400,000-draw check in the source compares the 2D skew-normal's simulated and analytical moments.</p>
+
+  <p>For the 1D skew-normal, tanh and rational-cubic cases, the diagnostic analysis selects the saved adaptive stationary mean-and-scale solutions and recomputes reflection scores around those same fits. A/B correlation errors use analytical Gaussian VI covariance benchmarks against quadrature target moments. C uses exact zero correlation error, retaining its raw numerical residual separately; D uses the numerical fit. No certified objective gap was obtained. This analysis reads the saved fits rather than rerunning all 66 optimizations.</p>
+
+  <h3>Scores, candidates and error measures</h3>
+  <p>The reflection score is the empirical 90th percentile of</p>
+  <div class="equation">\[
+    D_{\mathrm{ref}}(X)=|\log p(X)-\log p(2\hat\mu-X)|,\qquad X\sim q.
+  \]</div>
+  <p>The center is the selected fitted mean \(\hat\mu\). Additive log-density constants cancel. This is the full pointwise difference, whereas the reflection defect in Q17 §3.2's chosen formulation is half a supremum. Its sampling law also makes it a local check: a fitted Gaussian may seldom visit an important distant region.</p>
+
+  <p>The rotation score for A–D is the 90th percentile of \(|W(Y)-W(OY)|\), with \(Y\sim\mathcal N(0,I_2)\), independent Haar-uniform \(O\in O(2)\), and \(W(y)=V(By)\). It uses center zero and the source's fixed factor \(BB^\top=M\), where \(M\) has diagonal entries 1.5 and off-diagonal entries 0.5. An orthogonal coordinate change relates this factor to the symmetric root of \(M\). Haar sampling includes rotations and reflections. These pairwise differences are not the uniform defect against the Haar-averaged potential. A–D have zero reflection discrepancy about zero, yet A/B/D develop correlation error; rotation probes departures that reflection alone misses.</p>
+
+  <p>Candidate choices cannot be interchanged: tanh has global reflection defect \(|\varepsilon|\) at zero, but infinite defect at any nonzero center because of its quartic reference. Its fitted-mean percentile and zero-centered analytical certificate therefore describe different candidates. Nonzero skew-normal shapes and rational perturbations likewise have infinite global reflection defect.</p>
+
+  <p>Reflection and elliptical diagnostics already appear in the literature. <a href="#ref-ms">Margossian and Saul</a> use a relative reflection score with target/MCMC draws; <a href="#ref-mrs">Margossian, Rankin and Saul</a> include absolute reflection in version 3 and an explicit elliptical diagnostic in version 4. Our adaptation uses fitted-Gaussian or fixed-reference sampling. Absolute target skewness is a separate 1D benchmark, computed analytically where available and checked or evaluated by quadrature. It uses target moments; the fitted Gaussian's skewness would be zero. Known synthetic truth is appropriate for validation, but is not information supplied to a general certifier.</p>
+
+  <p>Each sampled score uses 20,000 draws per seed: 1703 for primary results and 1704–1705 for sensitivity. Raw mean error is \(\|\hat\mu-\mu_p\|_2\); correlation error is the Frobenius norm between correlation matrices. Mean plots also show</p>
+  <div class="equation">\[
+    E_{\mu,\mathrm{SD}}=
+    \sqrt{\frac1d\sum_{j=1}^d
+    \left(\frac{\hat\mu_j-\mu_{p,j}}{\sqrt{\Sigma_{p,jj}}}\right)^2}.
+  \]</div>
+  <p>This equals absolute error divided by target standard deviation in 1D. Within-family Spearman comparisons exclude zero-parameter controls, report their sample counts, retain both raw and standardized mean endpoints, and use no inferential p-values. Exact-zero controls are not ranked by floating-point residuals. Common draws and repeated seeds assess stability of the selected scores, not independence or a global accuracy guarantee.</p>
+  <p>The <a href="downloads/q17_reproducibility.zip">reproducibility archive</a> contains the code, original materials, derived data and validation records used for these comparisons.</p>
+</section>
+
+<section id="results" aria-labelledby="results-title">
+<h2 id="results-title">6. Results: useful trends, conservative bounds, and failure cases</h2>
+<p>The experiments connect the theoretical statements to quantities we can compute. They also test the limits of that connection. Unless a raw norm is explicitly stated, the mean-error plots use the standard-deviation-scaled error defined in the methods section. Numerical results come from the saved computational handoff and the refined diagnostic analysis, not a newly claimed full rerun.</p>
+
+<h3 id="mean-diagnostics">Reflection and skewness track some mean errors, but not monotonically everywhere</h3>
+<p>Within the positive tanh and rational-cubic sweeps, larger reflection scores accompany larger mean errors. These examples agree with the local theory: the response depends on both the asymmetric perturbation and the mismatch between the symmetric reference target and its Gaussian approximation. There is no reason for asymmetry alone to determine the same error coefficient across targets.</p>
+<figure class="figure" id="figure-1"><a href="figures/01_mean_reflection.svg" aria-label="Open Figure 1 at full size"><img src="figures/01_mean_reflection.svg" alt="Four panels compare reflection scores with mean error in percent of target standard deviation. Tanh and rational-cubic curves increase. The one- and two-dimensional skew-normal curves turn downward for some larger scores. Horizontal seed ranges are small."></a><figcaption><strong>Figure 1. Reflection scores versus mean error.</strong> Reflection discrepancy versus standardized mean error in four target families. Vertical values are 100 times the RMS of coordinate mean errors divided by target marginal standard deviations. Lines connect increasing parameter settings, not fitted predictions; horizontal ranges show variation across three diagnostic seeds. Panels use different scales. The tanh and rational-cubic trends are monotone on these grids, while both skew-normal examples contain reversals.</figcaption><div class="figure-links"><a href="figures/01_mean_reflection.svg">View full size</a><a href="figures/01_mean_reflection.png" download>Download PNG</a></div></figure>
+<p>The skew-normal family makes the limitation concrete. Increasing the one-dimensional shape parameter from \(a=3\) to \(a=5\) raises the reflection score from 0.506 to 0.726, while <em>raw absolute mean error</em> falls from 0.00623 to 0.00251. The signed error crosses zero near \(a=5.763\): a small error can arise from cancellation without restored symmetry. At \(a=10\), the mean error is about 2.4% of the target standard deviation, but the fitted standard deviation is 0.432 versus the target's 0.608. Mean accuracy is therefore not evidence of accurate uncertainty.</p>
+<p>The two-dimensional skew-normal example also reverses direction. Increasing its prescribed shape-vector multiplier from 1 to 2 raises the score from approximately 0.479 to 0.773 while reducing raw Euclidean mean error from 0.00555 to 0.000327.</p>
+<figure class="figure" id="figure-2"><a href="figures/02_skewness_comparison.svg" aria-label="Open Figure 2 at full size"><img src="figures/02_skewness_comparison.svg" alt="Three panels plot absolute target skewness against mean error as a percentage of target standard deviation. The tanh and rational-cubic curves rise smoothly. The skew-normal curve rises, dips, and rises again as skewness increases."></a><figcaption><strong>Figure 2. Reflection and target skewness give similar rankings, not a guarantee.</strong> Absolute target skewness versus standardized mean error in three one-dimensional families. Skewness comes from analytic target moments or quadrature, not from the fitted Gaussian. The displayed error is a percentage of target SD. On the positive parameter grids, target skewness and reflection produce the same raw-error rank correlations: 0.9804 for skew-normal and 1 for each perturbation family. These are within-grid associations, not a universal calibration.</figcaption><div class="figure-links"><a href="figures/02_skewness_comparison.svg">View full size</a><a href="figures/02_skewness_comparison.png" download>Download PNG</a></div></figure>
+<p>Absolute target skewness and reflection order the positive settings identically in the three one-dimensional sweeps, so their rank correlations with raw mean error match, including the skew-normal reversal. But a zero third moment does not establish symmetry, and skewness of the target cannot distinguish different variational fits to that same target. It is a known-truth benchmark in these experiments, not an input supplied to Q17's general certifier. The fitted Gaussian's own skewness would always be zero.</p>
+
+<h3 id="rotation-results">Reflection alone misses departures relevant to correlation</h3>
+<p>All four correlation families A–D are reflection-symmetric about zero, so their fitted mean errors and reflection discrepancies are essentially zero. Nonetheless A, B, and D develop nonzero correlation errors. A check tailored to reflection symmetry cannot detect all departures from elliptical symmetry.</p>
+<figure class="figure" id="figure-3"><a href="figures/03_correlation_diagnostics.svg" aria-label="Open Figure 3 at full size"><img src="figures/03_correlation_diagnostics.svg" alt="Four panels compare rotation score with correlation error. A and D increase, B increases then decreases slightly between epsilon 2 and 4, and all five C settings overlap at exact zero. Reflection scores are essentially zero throughout."></a><figcaption><strong>Figure 3. Rotation probes asymmetry that reflection misses.</strong> Fixed-reference rotation discrepancy versus Frobenius correlation error. All four families are reflection-symmetric about zero, but A, B and D develop nonzero correlation errors; radial family C has exact zero error at all five settings. A/B use analytic Gaussian VI covariance benchmarks with quadrature target moments, C uses exact symmetry, and D uses numerical fits. Rotation detects departures missed by reflection, but B shows that a larger score need not mean larger error.</figcaption><div class="figure-links"><a href="figures/03_correlation_diagnostics.svg">View full size</a><a href="figures/03_correlation_diagnostics.png" download>Download PNG</a></div></figure>
+<p>Rotation detects these directional departures, but its magnitude is still not a calibrated error estimate. In coordinate-quartic family B, increasing \(\varepsilon\) from 2 to 4 doubles the score from 3.974 to 7.949 while the Frobenius correlation error falls from 0.03343 to 0.03182, a decrease of about 4.8%. For A and B, the fixed-draw rotation score is proportional to \(\varepsilon\) by construction: the radial baseline cancels and the perturbation is multiplied by \(\varepsilon\). Strong association can partly reflect the experimental design.</p>
+<p>Family C remains elliptically symmetric despite its non-Gaussian radial-quartic term. Its exact Gaussian optimum recovers correlation; covariance magnitude need not be recovered. Floating-point residuals in this control are not ranked as substantive errors.</p>
+<div class="table-wrap"><table><caption>Descriptive rank associations, excluding zero-parameter controls</caption><thead><tr><th>Family</th><th>Positive settings</th><th>Score versus error</th><th>Spearman \(\rho\)</th></tr></thead><tbody>
+<tr><td>1D skew-normal</td><td>17</td><td>Reflection versus raw mean error</td><td>0.980</td></tr>
+<tr><td>Tanh</td><td>5</td><td>Reflection versus raw mean error</td><td>1.000</td></tr>
+<tr><td>Rational cubic</td><td>5</td><td>Reflection versus raw mean error</td><td>1.000</td></tr>
+<tr><td>2D skew-normal</td><td>4</td><td>Reflection versus raw mean error</td><td>0.400</td></tr>
+<tr><td>A</td><td>7</td><td>Rotation versus correlation error</td><td>1.000</td></tr>
+<tr><td>B</td><td>6</td><td>Rotation versus correlation error</td><td>0.943</td></tr>
+<tr><td>D</td><td>4</td><td>Rotation versus correlation error</td><td>1.000</td></tr>
+</tbody></table></div>
+<p>These are selected grids, not independent population trials. We report no pooled correlation or inferential p-values. All primary ranks were unchanged across the three diagnostic seeds. Among non-negligible scores (three-seed median above \(10^{-10}\)), the largest relative ranges were 3.67% for reflection and 1.66% for rotation. A numerical-sensitivity screen leaves 15 one-dimensional skew-normal settings and changes its association to 0.971. These checks measure robustness within the experiment; they do not establish out-of-sample prediction or certified numerical error floors. The <a href="data/diagnostic_rank_summary.csv">full rank table</a> retains the endpoints and sensitivity subsets.</p>
+
+<h3 id="bound-results">The correlation theorem is consistent with the examples, but the bounds are loose</h3>
+<p>The bounds use <em>analytical global-defect information</em>: \(\delta_\ell\le2\varepsilon\) for A, \(\delta_\ell\le\varepsilon^2/2\) for D, exact zero for C, and infinite defect for positive B. No sampled percentile is substituted into the theorem.</p>
+<figure class="figure" id="figure-4"><a href="figures/04_correlation_bounds.svg" aria-label="Open Figure 4 at full size"><img src="figures/04_correlation_bounds.svg" alt="Two log-log panels show correlation error far below the proposed bound for A and D. Bound curves flatten at the cap 2√2; triangles mark five capped cases. The largest gap occurs at the smallest A perturbation."></a><figcaption><strong>Figure 4. Global-defect bounds are conservative on these examples.</strong> Observed correlation errors and proposed bounds for the 11 positive finite-defect A/D cases, evaluated at analytical defect upper bounds rather than sampled scores. Both axes are logarithmic. Six bounds fall below the dimension-two cap 2√2; five reach it. Eight exact-zero controls and six infinite-defect B cases are omitted. Even the smallest bound-to-error ratio exceeds 421. Numerical agreement illustrates the theorem and does not certify exact numerical optimization.</figcaption><div class="figure-links"><a href="figures/04_correlation_bounds.svg">View full size</a><a href="figures/04_correlation_bounds.png" download>Download PNG</a></div></figure>
+<p>All 25 recorded comparisons satisfy the proposed bound within the stated numerical tolerances. They are not equally informative: eight are exact-zero cases, six have infinite defect and receive only the universal cap, and eleven have positive finite defect. Of those eleven, six bounds fall below the two-dimensional cap \(2\sqrt2\), while five reach it.</p>
+<p>The positive bound/error ratios range from more than 421 to approximately \(5.4\times10^8\). Thus the bound supplies stability but is conservative on these examples. A/B use analytical Gaussian covariance benchmarks and C an exact-symmetry result. D uses numerical optimization, quadrature, and initialization checks without a certified objective gap. Its agreement is a numerical consistency check, not a certified application to an exactly optimized fit.</p>
+
+<h3 id="local-mean-results">The mean response approaches the predicted local coefficient</h3>
+<p>For \(V_s(x)=x^2/2+x^4/12\), the observed signed-error ratios approach the predicted coefficients 0.0257357 for \(W(x)=\tanh x\) and 0.00970550 for \(W(x)=x^3/(1+x^2)\). The horizontal predictions come from the reference distributions, not fitted slopes.</p>
+<figure class="figure" id="figure-5"><a href="figures/05_mean_perturbation.svg" aria-label="Open Figure 5 at full size"><img src="figures/05_mean_perturbation.svg" alt="Two panels compare signed mean error divided by epsilon to horizontal theoretical coefficients. The tanh ratio approaches 0.02573567 from below; the rational-cubic ratio approaches 0.00970550 from above as epsilon tends to zero."></a><figcaption><strong>Figure 5. Local mean responses approach the predicted coefficients.</strong> Signed mean error divided by ε approaches the first-order coefficient for perturbations of Vs(x)=x²/2+x⁴/12. The coefficients are 0.02573567 for W(x)=tanh(x) and 0.00970550 for W(x)=x³/(1+x²). Dashed lines are theoretical predictions, not fitted slopes. The panels have different vertical scales; omitted remainders are uncontrolled, so these leading expressions are not finite-ε global error bounds.</figcaption><div class="figure-links"><a href="figures/05_mean_perturbation.svg">View full size</a><a href="figures/05_mean_perturbation.png" download>Download PNG</a></div></figure>
+<p>The finite-defect interpretation depends on the candidate center. For tanh, \(\delta_e(V_\varepsilon;0)=|\varepsilon|\). At any nonzero candidate center the quartic reference produces a cubic tail term in the reflection difference, making the global defect infinite. Our empirical reflection percentile is centered at the fitted mean, so it is not an estimate of that center-zero certificate. The rational perturbation has infinite global reflection defect for every nonzero \(\varepsilon\), although the weighted first-order integral is finite.</p>
+<div class="table-wrap"><table><caption>First-order comparison terms at tanh \(\varepsilon=0.01\); observed absolute error is 0.000257324</caption><thead><tr><th>Term</th><th>Value</th><th>Term / observed error</th></tr></thead><tbody>
+<tr><td>Weighted reference mismatch</td><td>0.000569418</td><td>2.213</td></tr>
+<tr><td>Defect-based leading term</td><td>0.000721628</td><td>2.804</td></tr>
+<tr><td>Reference-curvature leading term</td><td>0.017978846</td><td>69.868</td></tr>
+</tbody></table></div>
+<p>These terms omit an unquantified remainder. They are not established finite-\(\varepsilon\) upper bounds. Their relative sizes show the cost of discarding information about the reference mismatch. The curvature constant \(\alpha_s=1\) is for the symmetric reference, not a global lower bound for the perturbed tanh target.</p>
+
+<h3 id="seventh-order">Reconciling the sixth-versus-seventh-order discrepancy</h3>
+<p>David's supplied draft described sixth-order small-shape behavior for the standard skew-normal. Samarth's numerical work revealed an ambiguity: the fitted log–log slope is 6.159 over \(a\in[0.2,0.8]\), rises to 6.942 over \([0.05,0.2]\), and reaches 6.996 for three high-precision settings from 0.0125 to 0.05. A finite-range slope is not a limiting exponent.</p>
+<figure class="figure" id="figure-6"><a href="figures/06_seventh_order.svg" aria-label="Open Figure 6 at full size"><img src="figures/06_seventh_order.svg" alt="Three panels show small-shape absolute mean errors, slopes 6.159, 6.942 and 6.996 for progressively smaller ranges, and negative signed error divided by a to the seventh approaching 0.00417026. High-precision values reveal errors the generic optimizer can round to zero."></a><figcaption><strong>Figure 6. A finite-range sixth-order slope resolves into seventh-order behavior.</strong> For the standard skew-normal with Gaussian mean and variance jointly optimized, finite-range log–log slopes approach seven as the shape range moves toward zero. High-precision error ratios approach the independently derived seventh-order coefficient c₇≈−0.00417026. The a⁶/a⁷ lines are reference slopes and generic-optimizer zero errors are omitted on log axes. This local shape-parameter result is not a finite-global-defect theorem: every nonzero shape has infinite uniform evenness defect.</figcaption><div class="figure-links"><a href="figures/06_seventh_order.svg">View full size</a><a href="figures/06_seventh_order.png" download>Download PNG</a></div></figure>
+<p>Numerical cancellation makes this unusually delicate. At \(a=0.05\), the saved generic optimizer's mean equals the saved true mean, hiding an error of about \(-3.24\times10^{-12}\). High-precision stationary calculations resolve the small errors without imposing an exponent. The diagnostic review reproduced the archived 0.025 and 0.05 cases and added 0.0125.</p>
+<div class="theorem"><h4>Local skew-normal result</h4><p>For \(p_a(x)=2\phi(x)\Phi(ax)\), with both Gaussian mean and variance optimized,</p>
+\[\mu_{\mathrm{VI}}-\mu_p=c_7a^7+O(a^9),\qquad c_7=\frac{k^3(2k^2-1)(3k^2-2)}3\approx-0.00417026186542,\quad k=\sqrt{2/\pi}.\]
+<p>The VI and target means agree through fifth order and first differ at seventh order.</p></div>
+<p>This conclusion comes from a separate expansion of the joint mean and variance stationarity equations, supported by smoothness and uniqueness arguments. The <a href="appendix.html">derivation appendix</a> gives the coefficient calculation and identifies the optimizing branch. The numerical calculation corroborates it; high precision alone is not a proof.</p>
+<p>A loose \(O(a^6)\) upper-order statement remains compatible with seventh-order leading behavior. What changes is the claim of a nonzero leading sixth-order term. Since target skewness is proportional to \(a^3\) near zero, the leading absolute error has exponent \(7/3\) in absolute skewness for this family.</p>
+<p class="scope-note"><strong>Scope limitation.</strong> For every nonzero \(a\), the skew-normal has infinite global reflection defect at every finite center because its two tails have different quadratic contributions. Sending \(a\) to zero therefore does not send a finite global defect to zero. This is a local result relevant to the broad question, not Q17's general mean bound. It cannot be transferred to fixed-variance VI or another target family without a new calculation.</p>
+
+<h3 id="mixture-results">A local diagnostic can miss a second mode</h3>
+<p>The equally weighted mixture \(\tfrac12\mathcal N(-3,1)+\tfrac12\mathcal N(3,1)\) has mean zero. Two mode-centered Gaussian fits have means near \(\pm2.984\), an error of about 0.944 target standard deviations, yet their reflection scores are only about 0.051. A Gaussian concentrated near one component mostly inspects that component.</p>
+<figure class="figure" id="figure-7"><a href="figures/07_mixture_failure.svg" aria-label="Open Figure 7 at full size"><img src="figures/07_mixture_failure.svg" alt="Density curves compare two Gaussian mixtures with fits from three initial means. Side fits concentrate on one component and miss the other. For equal weights the centered fit is broad; with weight0.7 the center-start and left-start fits overlap near minus3. Dotted lines mark the target means."></a><figcaption><strong>Figure 7. A local reflection score can miss another mode.</strong> Gaussian fits from initial means −3, 0 and 3 to wN(−3,1)+(1−w)N(3,1). In the symmetric case, side fits have reflection score about 0.051 but mean error 0.944 target SD; their tested objectives are lower than the centered fit. For w=.7, the center and left starts nearly coincide, while the right start reaches the other mode. These non-log-concave targets illustrate local-sampling failure and initialization sensitivity, outside the convex theorem’s class.</figcaption><div class="figure-links"><a href="figures/07_mixture_failure.svg">View full size</a><a href="figures/07_mixture_failure.png" download>Download PNG</a></div></figure>
+<p>The centered fit has a higher observed objective than the side fits. We report the best values among the tested starts rather than claiming a global optimization certificate. In the asymmetric mixture, different starts also produce different fits and errors although the target skewness is unchanged.</p>
+<p>These examples lie outside the convex target class. They illustrate the risk of local sampling; they do not refute the theorem. Likewise, a score/error reversal does not disprove an increasing <em>upper bound</em>: an upper bound can increase while actual error decreases. A formal negative answer to Q17 would need an in-class construction with admissible exact minima and bounded declared parameters.</p>
+</section>
+
+<section id="ai-process" aria-labelledby="ai-process-heading">
+  <h2 id="ai-process-heading">7. Working with AI: generation, checking, and revision</h2>
+
+  <p>The documented workflow used ChatGPT assistance for Samarth's computational build and Codex assistance for the later diagnostic analysis, mathematical review and synthesis. We distinguish those recorded actions from work independently repeated by individual students. The <a href="sources/samarth/AI_RESEARCH_LOG.md">source AI research log</a> records both successful checks and limitations.</p>
+
+  <ol>
+    <li><strong>Generate an implementation.</strong> The computational stage translated David's target definitions and perturbation formulas, and Ananya's potentials, transformations and bounds, into reusable Python code. It added smaller skew-normal shape settings, a centered mixture initialization and the optional D family. The original R source was read and translated, not executed as an independent R replication in this workflow.</li>
+
+    <li><strong>Evaluate against independent structure.</strong> The source ran 66 primary configurations and compared gradients with finite differences, target moments with analytical formulas or alternate integration, and Gaussian covariance fits with A–C benchmarks. Symmetry and positive-definiteness checks helped distinguish implementation errors from genuine approximation error. Comparing several numerical methods supplied evidence, not an automatic proof that they were all correct.</li>
+
+    <li><strong>Use discrepancies as feedback.</strong> A generic optimizer reported success while missing tiny skew-normal mean errors. At \(a=.05\), its saved mean equals the saved true mean, although the refined signed error is about \(-3.24\times10^{-12}\). The D calculation also showed sensitivity to quadrature order: the source log reports a reduction from roughly \(3.68\times10^{-5}\) to \(3.81\times10^{-7}\) after increasing the orders. These obstacles changed how numerical results were evaluated.</li>
+
+    <li><strong>Refine the calculation and the claim.</strong> Separate adaptive stationary-equation solves, higher-order Gauss–Hermite checks and 45-digit arithmetic addressed the small-error problem. Later review reproduced selected high-precision results and added \(a=.0125\). The original sixth-order interpretation was investigated, not silently enforced: finite-range slopes approached seven, and a separate joint-stationarity expansion produced a nonzero seventh-order coefficient. Numerical evidence and the derivation remain distinct. The record does not establish that AI originated the initial sixth-order claim.</li>
+
+    <li><strong>Verify and revisit scope.</strong> Parallel code, mathematical and source-scope reviews fed corrections into the draft. Reading the full Q17 formulation clarified that Ananya's proposed theorem is general even though its simulations are narrow, while the mean results remain restricted. The same review separated sampled percentiles from global defects and corrected historical diagnostic attribution. The validation record reports 32 supplied tests—13 legacy and 19 active-target tests—plus ten added diagnostic tests, for 42 passing checks. Exact rational-polynomial residual checks support the coefficient calculation separately.</li>
+  </ol>
+
+  <p>AI helped connect formulas, code, numerical evidence and prose, especially when an apparent discrepancy demanded a new check. Its limitations were equally consequential: a plausible fitted slope was not an asymptotic proof, a solver's success flag was not an accuracy certificate, and an initially narrow description of the correlation theorem understated its scope. Agreement between AI reviews is not independent mathematical verification. Tests support particular computational claims; they do not establish novelty, global optimality or the validity of every theorem assumption.</p>
+
+  <p>The retained data, code and logs make the work reviewable. The blog-building stage does not represent a fresh complete experiment sweep, and it does not claim that every teammate manually reproduced every calculation. Readers can trace the arguments and assumptions alongside the evidence, including the finite integration domains and uncertified optimization gaps.</p>
+</section>
+
+<section id="discussion" aria-labelledby="discussion-title">
+<h2 id="discussion-title">8. Discussion: what survives, and what remains open</h2>
+<p>Our results support a qualified answer. Exact symmetry protects particular statistics, and global approximate symmetry can support a general correlation-stability theorem. In the tested examples, however, that theorem's bounds are much larger than the observed errors. Local Gaussian mean expansions give sharper descriptions in restricted families, including the seventh-order skew-normal result, but do not establish Q17's general mean bound.</p>
+<p>The diagnostic experiments explain why a small asymmetry score is an incomplete answer. Reflection and rotation probe different properties. Scores can be stable across random seeds while missing unobserved tails or another mode. Target skewness can be a useful comparison when truth is known but is not an available oracle in a general posterior problem. High rank association over selected parameter sweeps is not a universal error scale.</p>
+<h3>Limits of the present evidence</h3>
+<ul><li><strong>Restricted experiments.</strong> The targets are synthetic, one- or two-dimensional, and the fitted distributions are Gaussian. Generality of the proposed correlation theorem does not make its numerical illustrations broadly representative.</li>
+<li><strong>Exact versus numerical optimization.</strong> The theorem concerns exact global optima. Solver stopping criteria, method agreement, and quadrature sensitivity checks do not constitute rigorous objective-gap or integration certificates.</li>
+<li><strong>Local versus uniform error.</strong> The mean perturbation terms have unquantified remainders, and several useful numerical families have infinite global defect. A local approximation in a parameter is not automatically a uniform defect bound.</li>
+<li><strong>Research status.</strong> The correlation result is a proposed theorem supported by the supplied proof. Code tests, numerical agreement, and AI-assisted review do not independently establish novelty or replace academic review.</li></ul>
+<h3>Next steps that would close a specific gap</h3>
+<p>For the mean, one useful step is to choose a declared perturbation class and bound the remainder explicitly. That would turn a leading-order comparison into a finite-perturbation statement, while keeping its restricted scope visible. For diagnostics, the next step is to combine local measurements with justified tail coverage and evaluations away from the fitted distribution. A finite global certificate needs control of what has not been sampled.</p>
+<p>For numerical applications of the correlation theorem, certified optimization-error allowances would connect exact-optimum theory to computed fits. Higher-dimensional targets and other spherical bases would then test whether the bound and the diagnostic comparisons remain practically informative. Simply drawing more samples cannot resolve all of these gaps.</p>
+<p><strong>Conclusion.</strong> We obtain a proposed general correlation bound, restricted Gaussian mean results, and concrete evidence of when sampled symmetry diagnostics help or mislead. The central lesson is to match the symmetry check to the statistic and to state separately what is proved, what is observed, and what remains uncertified.</p>
+</section>
+
+<section id="contributions"><h2>9. Contributions and reproducibility</h2>
+<div class="table-wrap"><table><caption>How the group work fits together</caption><thead><tr><th>Contributor</th><th>Project role</th></tr></thead><tbody>
+<tr><td>David Wang</td><td>Mean-recovery research, local perturbation analysis, and mean-target examples</td></tr>
+<tr><td>Ananya</td><td>Proposed general correlation-stability theorem, proof, and correlation-target examples</td></tr>
+<tr><td>Samarth</td><td>Computational implementation, Gaussian VI experiments, target moments, and numerical checks</td></tr>
+<tr><td>Bryan</td><td>Diagnostic comparisons, synthesis, plots, scope review, and reconciliation of the sixth/seventh-order finding</td></tr>
+</tbody></table></div>
+<p>These roles describe the supplied work and its integration, including the AI assistance documented above. They do not imply that every member independently reproduced every computation. The original theory files retain their original contents, including the earlier sixth-order interpretation; the corrected statement is the one in this article and the derivation appendix.</p>
+<p>The original mean source also retains a helper reporting \(\alpha=1\) for the perturbed tanh target. This is not a valid target-wide curvature certificate: the value 1 belongs to the symmetric reference. The <a href="#mean-theory">mean-theory section</a> distinguishes that reference value from the valid perturbed-target bound \(1-4|\varepsilon|/(3\sqrt3)\). We preserve the source for provenance rather than silently rewriting its claims.</p>
+<p>The original correlation manuscript mentions an apparent exponent typo in Q17. In the supplied Q17 source, both diagonal-normalization exponents are \(-1/2\); the formula in this article follows that correct version.</p>
+<div class="resources"><a href="downloads/q17_reproducibility.zip" download>Download code, data, and source materials</a><a href="appendix.html">Read the seventh-order derivation</a><a href="data/analysis_cases.csv" download>Download the 66-case comparison table</a></div>
+<p>The reproducibility archive preserves the numerical source snapshot and includes the data dictionary, pinned Python requirements, analysis scripts, seven figures, and retained validation outputs. Its README distinguishes recomputing diagnostics from refitting the full experiment suite. The article's figures and data are static outputs; GitHub Pages does not execute the Python experiments.</p>
+</section>
+
+<section id="references" class="references"><h2>References</h2>
+<ol>
+<li id="ref-q17"><a href="https://claude.ai/artifact/Ty4H7qhKYVS6o5SJsN9tRv">Q17: Mean and correlation accuracy of location–scale variational inference under approximate symmetry</a>. Data Mining research-question collection. The authors' broad question appears in §3.1; the collection's chosen precise formulation and partial-result guidance appear in §§3.2–4.2 and About.</li>
+<li id="ref-ms">Charles C. Margossian and Lawrence K. Saul. <em>Variational Inference in Location-Scale Families: Exact Recovery of the Mean and Correlation Matrix.</em> AISTATS 2025, PMLR 258:3466–3474. <a href="https://arxiv.org/html/2410.11067v3">arXiv:2410.11067v3</a>, November 2, 2025. Exact recovery: Theorems 8 and 10; empirical asymmetry and open directions: §§5–6.</li>
+<li id="ref-mrs">Charles C. Margossian, Isaac E. Rankin, and Lawrence K. Saul. <em>Generalized Guarantees for Variational Inference in the Presence of Even and Elliptical Symmetry.</em> <a href="https://arxiv.org/html/2511.01064v3">Version 3</a>, as cited by Q17; <a href="https://arxiv.org/html/2511.01064v4">version 4</a>, November 23, 2026. Absolute reflection appears in v3 §4.3, Eq. 36; v4 includes the elliptical diagnostic in Appendix B.3, Eq. 66.</li>
+<li id="ref-marks">Daniel Marks, Dario Paccagnan, and Mark van der Wilk. <em>Symmetry Guarantees Statistic Recovery in Variational Inference.</em> <a href="https://arxiv.org/html/2604.18310v1">arXiv:2604.18310v1</a>, April 20, 2026. Symmetry inheritance, uniqueness, and location–scale corollaries.</li>
+<li id="ref-kr">Anya Katsevich and Philippe Rigollet. <em>On the Approximation Accuracy of Gaussian Variational Inference.</em> <a href="https://arxiv.org/html/2301.02168v2">arXiv:2301.02168v2</a>, v2 submitted January 7, 2024. Gaussian accuracy controlled by derivative and concentration conditions.</li>
+<li id="ref-david">David Wang. <a href="sources/theory/mean_estimation_theory.Rmd">Mean-estimation theory and test distributions</a>. Supplied group-project source, §§4–8. The original sixth-order interpretation is revised in <a href="#seventh-order">our results</a>.</li>
+<li id="ref-ananya">Ananya. <a href="sources/theory/correlation_theory.pdf">Correlation stability under approximate elliptical symmetry</a>. Supplied group-project manuscript, Theorem 1 and proof; numerical example families A–D.</li>
+<li id="ref-samarth">Samarth. Computational handoff, version 3: <a href="sources/samarth/COMPUTATIONAL_REPORT.md">report</a>, <a href="sources/samarth/DATA_DICTIONARY.md">data dictionary</a>, and <a href="sources/samarth/AI_RESEARCH_LOG.md">AI-assisted research log</a>. Full implementation is included in the reproducibility archive.</li>
+<li id="ref-bryan">Bryan. <a href="analysis_methods.md">Diagnostic analysis methods</a>, <a href="data/diagnostic_rank_summary.csv">rank comparisons</a>, and <a href="appendix.html">joint-stationarity derivation</a>. Integrated results based on the supplied group work and retained verification.</li>
+</ol></section>
+</main></div><footer>David Wang · Bryan · Ananya · Samarth<br>First group draft · 5 December 2026 · Prepared for team review<br><a href="index.html">Research article</a> · <a href="appendix.html">Derivation appendix</a> · <a href="downloads/q17_reproducibility.zip">Code and data</a></footer></body></html>

@@ -1,0 +1,31 @@
+/mnt/data/VI_Q17_v3/q17/group.py:47: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return [quad(f,-12,12,epsabs=2e-14,epsrel=2e-14,limit=300)[0],s*quad(lambda t:t*f(t),-12,12,epsabs=2e-14,epsrel=2e-14,limit=300)[0]-1]
+{
+  "group_cases": 66,
+  "mean_cases": 41,
+  "correlation_cases": 25,
+  "optimizer_success": 66,
+  "mean_small_slope_source_range": 6.159105048692061,
+  "mean_small_slope_nearer_zero": 6.942026631033272,
+  "mean_sign_root": 5.7630936936461605,
+  "mean_a10_relative_error": 0.024046833860374858,
+  "mean_a10_vi_sd": 0.4316941388911262,
+  "mean_a10_true_sd": 0.6080159485535425,
+  "tanh_coefficient": 0.02573566922201856,
+  "rational_coefficient": 0.009705504581352501,
+  "D_p0q0": 0.07216275416259506,
+  "correlation_finite_checks": 19,
+  "correlation_all_bound_checks": 25,
+  "correlation_nontrivial_checks": 14,
+  "correlation_benchmark_max": 1.8689459320701672e-08,
+  "correlation_C_corr_max": 1.7661294927976692e-09,
+  "correlation_max_mean_error": 1.5144284500264222e-16,
+  "correlation_max_quad_cov_diff": 3.8095099850689866e-07,
+  "max_adaptive_residual": 8.992806499463768e-15,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+}
